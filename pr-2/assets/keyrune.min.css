@@ -1,0 +1,4174 @@
+/**
+ * Global */
+@font-face {
+  font-family: 'Keyrune';
+  src: url('../fonts/keyrune.eot?v=3.19.0');
+  src: url('../fonts/keyrune.eot?#iefix&v=3.19.0') format('embedded-opentype'), url('../fonts/keyrune.woff2?v=3.19.0') format('woff2'), url('../fonts/keyrune.woff?v=3.19.0') format('woff'), url('../fonts/keyrune.ttf?v=3.19.0') format('truetype'), url('../fonts/keyrune.svg?v=3.19.0#keyrune') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+.ss {
+  display: inline-block;
+  font: normal normal normal 14px/1 Keyrune;
+  font-size: inherit;
+  line-height: 1em;
+  text-rendering: auto;
+  transform: translate(0, 0);
+  speak: none;
+  text-transform: none;
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ss:before {
+  content: "\e684";
+}
+/**
+ * Larger sizes */
+.ss-2x {
+  font-size: 2em;
+}
+.ss-3x {
+  font-size: 3em;
+}
+.ss-4x {
+  font-size: 4em;
+}
+.ss-5x {
+  font-size: 5em;
+}
+.ss-6x {
+  font-size: 6em;
+}
+/**
+ * Handling for set symbols that use an inner and outer layer, like M21
+ *
+ * The inner layer is what gets colorized and is the traditional "set symbol"
+ * The outer layer takes over as the border, and is white for common cards
+ * but black for uncommon, rare, and mythic.
+ */
+.ss-duo {
+  color: #fff;
+  /**
+     * white sections are ::after
+     * color sections are ::before */
+}
+.ss-duo::after {
+  color: #000;
+  content: '';
+  display: block;
+  font-size: 1em;
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+.ss-duo.ss-40k::before {
+  content: "\e999";
+  width: 100%;
+}
+.ss-duo.ss-40k::after {
+  content: "\e99b";
+  color: #fff !important;
+}
+.ss-duo.ss-xdnd::after,
+.ss-duo.ss-afr::after {
+  content: "\e973";
+}
+.ss-duo.ss-afc::after {
+  content: "\e982";
+}
+.ss-duo.ss-c21::after {
+  content: "\e97f";
+}
+.ss-duo.ss-clb::after {
+  content: "\e992";
+}
+.ss-duo.ss-cc2::after {
+  content: "\e988";
+}
+.ss-duo.ss-dmc::before {
+  content: "\e995";
+  width: 100%;
+}
+.ss-duo.ss-dmc::after {
+  content: "\e997";
+  color: #fff !important;
+}
+.ss-duo.ss-drc::before {
+  content: "\e9e9";
+  width: 100%;
+}
+.ss-duo.ss-drc::after {
+  content: "\e9eb";
+  color: #fff !important;
+}
+.ss-duo.ss-dsc::after {
+  content: "\e9de";
+}
+.ss-duo.ss-ecc::after {
+  content: "\ea14";
+  color: #fff !important;
+}
+.ss-duo.ss-eoc::after {
+  content: "\e9f7";
+  color: #fff !important;
+}
+.ss-duo.ss-j21::after {
+  content: "\e984";
+}
+.ss-duo.ss-khc::before {
+  content: "\e9c5";
+  width: 100%;
+}
+.ss-duo.ss-khc::after {
+  content: "\e9c6";
+  color: #fff !important;
+}
+.ss-duo.ss-ltc::before {
+  content: "\e9b7";
+  width: 100%;
+}
+.ss-duo.ss-ltc::after {
+  content: "\e9b8";
+  color: #fff !important;
+}
+.ss-duo.ss-m3c::after {
+  content: "\e9d1";
+  color: #fff !important;
+}
+.ss-duo.ss-mid::after {
+  content: "\e979";
+}
+.ss-duo.ss-mar::after {
+  content: "\e9fa";
+  color: #fff !important;
+}
+.ss-duo.ss-ncc::before {
+  content: "\e98f";
+}
+.ss-duo.ss-ncc::after {
+  content: "\e990";
+}
+.ss-duo.ss-otc::after {
+  content: "\ea1d";
+  color: #fff !important;
+}
+.ss-duo.ss-scd::after {
+  content: "\e9ac";
+}
+.ss-duo.ss-soc::after {
+  content: "\ea1d";
+  color: #fff !important;
+}
+.ss-duo.ss-spm::after {
+  content: "\e9f2";
+  color: #fff !important;
+}
+.ss-duo.ss-tla::after {
+  content: "\e9fe";
+  color: #fff !important;
+}
+.ss-duo.ss-tle {
+  /* no ::before, keeping the border as the rarity unless .ss-border is added */
+}
+.ss-duo.ss-tle::after {
+  content: "\ea0c";
+  color: #fff !important;
+}
+.ss-duo.ss-tmt::after {
+  content: "\ea17";
+  color: #fff !important;
+}
+.ss-duo.ss-una::after {
+  content: "\e9bf";
+  color: #fff !important;
+}
+.ss-duo.ss-common:after {
+  color: #fff;
+}
+.ss-duo.ss-uncommon::after,
+.ss-duo.ss-rare::after,
+.ss-duo.ss-mythic::after {
+  color: #000;
+}
+.ss-duo.ss-uncommon.ss-clb::after,
+.ss-duo.ss-rare.ss-clb::after,
+.ss-duo.ss-mythic.ss-clb::after {
+  color: #fff;
+}
+/**
+ * Rarity colors */
+.ss-common {
+  color: #1A1718;
+}
+.ss-grad::before {
+  background: -webkit-gradient(linear, left top, right top, color-stop(1%, #302b2c), color-stop(50%, #474040), color-stop(100%, #302b2c));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(left, #302b2c 1%, #474040 50%, #302b2c 100%);
+  background: linear-gradient(90deg, #302b2c 0%, #474040 50%, #302b2c 100%);
+  -webkit-background-clip: text;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent;
+}
+.ss-grad.ss-duo::after {
+  -webkit-text-fill-color: inherit;
+}
+.ss-uncommon {
+  color: #707883;
+}
+.ss-uncommon.ss-grad::before {
+  background: -webkit-gradient(linear, left top, right top, color-stop(0%, #5a6572), color-stop(50%, #9e9e9e), color-stop(100%, #5a6572));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(left, #5a6572 0%, #9e9e9e 50%, #5a6572 100%);
+  background: linear-gradient(90deg, #5a6572 0%, #9e9e9e 50%, #5a6572 100%);
+}
+.ss-rare {
+  color: #A58E4A;
+}
+.ss-rare.ss-grad::before {
+  background: -webkit-gradient(linear, left top, right top, color-stop(0%, #876a3b), color-stop(50%, #dfbd6b), color-stop(100%, #876a3b));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(left, #876a3b 0%, #dfbd6b 50%, #876a3b 100%);
+  background: linear-gradient(90deg, #876a3b 0%, #dfbd6b 50%, #876a3b 100%);
+}
+.ss-mythic {
+  color: #BF4427;
+}
+.ss-mythic.ss-grad::before {
+  background: -webkit-gradient(linear, left top, right top, color-stop(0%, #b21f0f), color-stop(50%, #f38300), color-stop(100%, #b21f0f));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(left, #b21f0f 0%, #f38300 50%, #b21f0f 100%);
+  background: linear-gradient(90deg, #b21f0f 0%, #f38300 50%, #b21f0f 100%);
+}
+.ss-timeshifted {
+  color: #652978;
+}
+.ss-timeshifted.ss-grad::before {
+  background: -webkit-gradient(linear, left top, right top, color-stop(0%, #652978), color-stop(50%, #c09ac5), color-stop(100%, #652978));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(-45deg, #652978 0%, #c09ac5 50%, #652978 100%);
+  /* Chrome10-25,Safari5.1-6 */
+  background: linear-gradient(90deg, #652978 0%, #c09ac5 50%, #652978 100%);
+}
+.ss-foil {
+  color: #a6dced;
+}
+.ss-foil.ss-grad::before {
+  background: -webkit-linear-gradient(-45deg, #ea8d66 0%, #ea8d66 10%, #fdef8a 17%, #8bcc93 33%, #a6dced 50%, #6f75aa 67%, #e599c2 83%, #eeeeee 100%);
+  /* Chrome10-25,Safari5.1-6 */
+  background: linear-gradient(135deg, #ea8d66 0%, #ea8d66 15%, #fdef8a 28%, #8bcc93 42%, #a6dced 55%, #6f75aa 68%, #e599c2 84%, #e599c2 100%);
+}
+/**
+ * Fixed width */
+.ss-fw {
+  width: 1.28571429em;
+  text-align: center;
+}
+/**
+ * Core */
+.ss-lea:before {
+  content: "\e600";
+}
+.ss-leb:before {
+  content: "\e601";
+}
+.ss-2ed:before {
+  content: "\e602";
+}
+.ss-3ed:before {
+  content: "\e603";
+}
+.ss-4ed:before {
+  content: "\e604";
+}
+.ss-psum:before {
+  content: "\e605";
+}
+.ss-5ed:before {
+  content: "\e606";
+}
+.ss-6ed:before {
+  content: "\e607";
+}
+.ss-7ed:before {
+  content: "\e608";
+}
+.ss-8ed:before {
+  content: "\e609";
+}
+.ss-9ed:before {
+  content: "\e60a";
+}
+.ss-10e:before {
+  content: "\e60b";
+}
+.ss-m10:before {
+  content: "\e60c";
+}
+.ss-m11:before {
+  content: "\e60d";
+}
+.ss-m12:before {
+  content: "\e60e";
+}
+.ss-m13:before {
+  content: "\e60f";
+}
+.ss-m14:before {
+  content: "\e610";
+}
+.ss-m15:before {
+  content: "\e611";
+}
+.ss-bcore:before {
+  content: "\e612";
+}
+.ss-ori:before {
+  content: "\e697";
+}
+.ss-m19:before {
+  content: "\e941";
+}
+.ss-m20:before {
+  content: "\e95d";
+}
+.ss-1e:before {
+  content: "\e947";
+}
+.ss-2e:before {
+  content: "\e948";
+}
+.ss-2u:before {
+  content: "\e949";
+}
+.ss-3e:before {
+  content: "\e94a";
+}
+.ss-m21:before {
+  content: "\e960";
+}
+.ss-xdnd:before,
+.ss-afr:before {
+  content: "\e972";
+}
+.ss-fdn:before {
+  content: "\e9d8";
+}
+/**
+ * Expansions */
+/* Artifact Block */
+.ss-arn:before {
+  content: "\e613";
+}
+.ss-atq:before {
+  content: "\e614";
+}
+.ss-leg:before {
+  content: "\e615";
+}
+/* Wizards Block */
+.ss-drk:before {
+  content: "\e616";
+}
+.ss-fem:before {
+  content: "\e617";
+}
+.ss-hml:before {
+  content: "\e618";
+}
+/* Ice Age Block */
+.ss-ice:before {
+  content: "\e619";
+}
+.ss-ice2:before {
+  content: "\e925";
+}
+.ss-all:before {
+  content: "\e61a";
+}
+.ss-csp:before {
+  content: "\e61b";
+}
+/* Mirage Block */
+.ss-mir:before {
+  content: "\e61c";
+}
+.ss-vis:before {
+  content: "\e61d";
+}
+.ss-wth:before {
+  content: "\e61e";
+}
+/* Tempest Block */
+.ss-tmp:before {
+  content: "\e61f";
+}
+.ss-sth:before {
+  content: "\e620";
+}
+.ss-exo:before {
+  content: "\e621";
+}
+/* Urza's Block */
+.ss-usg:before {
+  content: "\e622";
+}
+.ss-ulg:before {
+  content: "\e623";
+}
+.ss-uds:before {
+  content: "\e624";
+}
+/* Mercadian Block */
+.ss-mmq:before {
+  content: "\e625";
+}
+.ss-nem:before,
+.ss-nms:before {
+  content: "\e626";
+}
+.ss-pcy:before {
+  content: "\e627";
+}
+/* Invasion Block */
+.ss-inv:before {
+  content: "\e628";
+}
+.ss-pls:before {
+  content: "\e629";
+}
+.ss-apc:before {
+  content: "\e62a";
+}
+/* Odyssey Block */
+.ss-ody:before {
+  content: "\e62b";
+}
+.ss-tor:before {
+  content: "\e62c";
+}
+.ss-jud:before {
+  content: "\e62d";
+}
+/* Onslaught Block */
+.ss-ons:before {
+  content: "\e62e";
+}
+.ss-lgn:before {
+  content: "\e62f";
+}
+.ss-scg:before {
+  content: "\e630";
+}
+/* Mirrodin Block */
+.ss-mrd:before {
+  content: "\e631";
+}
+.ss-dst:before {
+  content: "\e632";
+}
+.ss-5dn:before {
+  content: "\e633";
+}
+/* Kamigawa Block */
+.ss-chk:before {
+  content: "\e634";
+}
+.ss-bok:before {
+  content: "\e635";
+}
+.ss-sok:before {
+  content: "\e636";
+}
+/* Ravnica Block */
+.ss-rav:before {
+  content: "\e637";
+}
+.ss-gpt:before {
+  content: "\e638";
+}
+.ss-dis:before {
+  content: "\e639";
+}
+/* Time Spiral Block */
+.ss-tsp:before {
+  content: "\e63a";
+}
+.ss-plc:before {
+  content: "\e63b";
+}
+.ss-fut:before {
+  content: "\e63c";
+}
+/* Lorwyn Block */
+.ss-lrw:before {
+  content: "\e63d";
+}
+.ss-mor:before {
+  content: "\e63e";
+}
+/* Shadowmoor Block */
+.ss-shm:before {
+  content: "\e63f";
+}
+.ss-eve:before {
+  content: "\e640";
+}
+/* Alara Block */
+.ss-ala:before {
+  content: "\e641";
+}
+.ss-con:before {
+  content: "\e642";
+}
+.ss-arb:before {
+  content: "\e643";
+}
+/* Zendikar Block */
+.ss-zen:before {
+  content: "\e644";
+}
+.ss-wwk:before {
+  content: "\e645";
+}
+.ss-roe:before {
+  content: "\e646";
+}
+/* Scars Block */
+.ss-som:before {
+  content: "\e647";
+}
+.ss-mbs:before {
+  content: "\e648";
+}
+.ss-nph:before {
+  content: "\e649";
+}
+/* Innistrad Block */
+.ss-isd:before {
+  content: "\e64a";
+}
+.ss-dka:before {
+  content: "\e64b";
+}
+.ss-avr:before {
+  content: "\e64c";
+}
+/* RTR Block */
+.ss-rtr:before {
+  content: "\e64d";
+}
+.ss-gtc:before {
+  content: "\e64e";
+}
+.ss-dgm:before {
+  content: "\e64f";
+}
+/* Theros Block */
+.ss-ths:before {
+  content: "\e650";
+}
+.ss-bng:before {
+  content: "\e651";
+}
+.ss-jou:before {
+  content: "\e652";
+}
+/* Khans Block */
+.ss-ktk:before {
+  content: "\e653";
+}
+.ss-frf:before {
+  content: "\e654";
+}
+.ss-dtk:before {
+  content: "\e693";
+}
+/* Return to Zendikar Block */
+.ss-bfz:before {
+  content: "\e699";
+}
+.ss-ogw:before {
+  content: "\e901";
+}
+/* Return to Innistrad Block */
+.ss-soi:before {
+  content: "\e902";
+}
+.ss-emn:before {
+  content: "\e90b";
+}
+/* Kaladesh Block */
+.ss-kld:before {
+  content: "\e90e";
+}
+.ss-aer:before {
+  content: "\e90f";
+}
+/* Amonkhet Block */
+.ss-akh:before {
+  content: "\e914";
+}
+.ss-hou:before {
+  content: "\e924";
+}
+/* Ixalan Block */
+.ss-xln:before {
+  content: "\e92e";
+}
+.ss-rix:before {
+  content: "\e92f";
+}
+/* Dominaria Block */
+.ss-dom:before {
+  content: "\e93f";
+}
+/* Guilds of Ravnica Block */
+.ss-grn:before,
+.ss-gk1:before {
+  content: "\e94b";
+}
+.ss-rna:before,
+.ss-gk2:before {
+  content: "\e959";
+}
+.ss-war:before {
+  content: "\e95a";
+}
+/* Eldraine Block */
+.ss-eld:before {
+  content: "\e95e";
+}
+/* 2020 Sets */
+.ss-thb:before {
+  content: "\e961";
+}
+.ss-iko:before {
+  content: "\e962";
+}
+.ss-znr:before {
+  content: "\e963";
+}
+/* 2021 Sets */
+.ss-xkld:before,
+.ss-khm:before {
+  content: "\e974";
+}
+.ss-xssm:before,
+.ss-stx:before {
+  content: "\e975";
+}
+.ss-mid:before {
+  content: "\e978";
+}
+.ss-vow:before {
+  content: "\e977";
+}
+/* 2022 Sets */
+.ss-neo:before {
+  content: "\e98c";
+}
+.ss-snc:before {
+  content: "\e98b";
+}
+.ss-dmu:before {
+  content: "\e993";
+}
+.ss-bro:before {
+  content: "\e99d";
+}
+/* 2023 Sets */
+.ss-one:before {
+  content: "\e9a1";
+}
+.ss-mom:before {
+  content: "\e9a2";
+}
+.ss-mat:before {
+  content: "\e9a3";
+}
+.ss-woe:before {
+  content: "\e9ae";
+}
+.ss-lci:before {
+  content: "\e9c2";
+}
+/* 2024 Sets */
+.ss-mkm:before {
+  content: "\e9c9";
+}
+.ss-otj:before {
+  content: "\e9cc";
+}
+.ss-blb:before {
+  content: "\e9cd";
+}
+.ss-dsk:before {
+  content: "\e9d7";
+}
+/* 2025 Sets */
+.ss-dft:before {
+  content: "\e9e0";
+}
+.ss-tdm:before {
+  content: "\e9e6";
+}
+.ss-fin:before {
+  content: "\e9ed";
+}
+.ss-eoe:before {
+  content: "\e9f0";
+}
+.ss-spm:before {
+  content: "\e9f1";
+}
+.ss-tla:before {
+  content: "\e9fb";
+}
+/* 2026 Sets */
+.ss-ecl:before {
+  content: "\ea04";
+}
+.ss-tmt:before {
+  content: "\ea06";
+}
+.ss-sos:before {
+  content: "\ea18";
+}
+.ss-msh:before {
+  content: "\ea1a";
+}
+.ss-hob:before {
+  content: "\ea19";
+}
+.ss-fra:before {
+  content: "\ea22";
+}
+.ss-trk:before {
+  content: "\ea23";
+}
+.ss-nau:before {
+  content: "\ea29";
+}
+.ss-mdd:before {
+  content: "\ea2b";
+}
+/**
+ * Command Zone */
+.ss-van:before {
+  content: "\e655";
+}
+.ss-hop:before {
+  content: "\e656";
+}
+.ss-arc:before {
+  content: "\e657";
+}
+.ss-cmd:before {
+  content: "\e658";
+}
+.ss-pc2:before {
+  content: "\e659";
+}
+.ss-cm1:before {
+  content: "\e65a";
+}
+.ss-c13:before {
+  content: "\e65b";
+}
+.ss-cns:before {
+  content: "\e65c";
+}
+.ss-c14:before {
+  content: "\e65d";
+}
+.ss-c15:before {
+  content: "\e900";
+}
+.ss-cn2:before {
+  content: "\e904";
+}
+.ss-c16:before {
+  content: "\e9e5";
+}
+.ss-pca:before {
+  content: "\e911";
+}
+.ss-cma:before {
+  content: "\e916";
+}
+.ss-e01:before,
+.ss-ann:before {
+  content: "\e92d";
+}
+.ss-e02:before {
+  content: "\e931";
+}
+.ss-c17:before {
+  content: "\e934";
+}
+.ss-cm2:before {
+  content: "\e940";
+}
+.ss-bbd:before {
+  content: "\e942";
+}
+.ss-c18:before {
+  content: "\e946";
+}
+.ss-c19:before {
+  content: "\e95f";
+}
+.ss-c20:before {
+  content: "\e966";
+}
+.ss-znc:before {
+  content: "\e967";
+}
+.ss-cc1:before {
+  content: "\e968";
+}
+.ss-cmr:before,
+.ss-cmc:before {
+  content: "\e969";
+}
+.ss-khc:before {
+  content: "\e97d";
+}
+.ss-c21:before {
+  content: "\e97e";
+}
+.ss-afc:before {
+  content: "\e981";
+}
+.ss-mic:before {
+  content: "\e985";
+}
+.ss-voc:before {
+  content: "\e986";
+}
+.ss-cc2:before {
+  content: "\e987";
+}
+.ss-nec:before {
+  content: "\e98d";
+}
+.ss-ncc:before {
+  content: "\e98e";
+}
+.ss-clb:before {
+  content: "\e991";
+}
+.ss-dmc:before {
+  content: "\e994";
+}
+.ss-40k:before {
+  content: "\e998";
+}
+.ss-brc:before {
+  content: "\e99f";
+}
+.ss-onc:before {
+  content: "\e9a8";
+}
+.ss-moc:before {
+  content: "\e9a9";
+}
+.ss-scd:before {
+  content: "\e9ab";
+}
+.ss-cmm:before {
+  content: "\e9b5";
+}
+.ss-ltc:before {
+  content: "\e9b6";
+}
+.ss-woc:before {
+  content: "\e9b9";
+}
+.ss-lcc:before {
+  content: "\e9c7";
+}
+.ss-mkc:before {
+  content: "\e9ca";
+}
+.ss-otc:before {
+  content: "\e9d2";
+}
+.ss-blc:before {
+  content: "\e9d4";
+}
+.ss-m3c:before {
+  content: "\e9d0";
+}
+.ss-dsc:before {
+  content: "\e9dc";
+}
+.ss-fdc:before {
+  content: "\e9e4";
+}
+.ss-drc:before {
+  content: "\e9e8";
+}
+.ss-tdc:before {
+  content: "\e9f4";
+}
+.ss-fic:before {
+  content: "\e9f5";
+}
+.ss-eoc:before {
+  content: "\e9f6";
+}
+.ss-ecc:before {
+  content: "\ea11";
+}
+.ss-tmc:before {
+  content: "\ea15";
+}
+.ss-soc:before {
+  content: "\ea1c";
+}
+.ss-hoc:before {
+  content: "\ea1e";
+}
+.ss-msc:before {
+  content: "\ea1f";
+}
+.ss-trc:before {
+  content: "\ea24";
+}
+.ss-frc:before {
+  content: "\ea27";
+}
+.ss-nac:before {
+  content: "\ea2a";
+}
+.ss-mdc:before {
+  content: "\ea2c";
+}
+/**
+ * Reprint */
+.ss-chr:before {
+  content: "\e65e";
+}
+.ss-ath:before {
+  content: "\e65f";
+}
+.ss-brb:before {
+  content: "\e660";
+}
+.ss-btd:before {
+  content: "\e661";
+}
+.ss-dkm:before {
+  content: "\e662";
+}
+.ss-mma:before {
+  content: "\e663";
+}
+.ss-mm2:before {
+  content: "\e695";
+}
+.ss-ema:before {
+  content: "\e903";
+}
+.ss-mm3:before {
+  content: "\e912";
+}
+.ss-ren:before,
+.ss-xren:before {
+  content: "\e917";
+}
+.ss-rin:before,
+.ss-xrin:before {
+  content: "\e918";
+}
+.ss-ima:before {
+  content: "\e935";
+}
+.ss-a25:before {
+  content: "\e93d";
+}
+.ss-uma:before {
+  content: "\e958";
+}
+.ss-mh1:before {
+  content: "\e95b";
+}
+.ss-2xm:before {
+  content: "\e96e";
+}
+.ss-jmp:before {
+  content: "\e96f";
+}
+.ss-planeswalker:before,
+.ss-punk:before,
+.ss-mb1:before {
+  content: "\e971";
+}
+.ss-mh2:before {
+  content: "\e97b";
+}
+.ss-sta:before {
+  content: "\e980";
+}
+.ss-j21:before {
+  content: "\e983";
+}
+.ss-2x2:before {
+  content: "\e99c";
+}
+.ss-brr:before {
+  content: "\e9a0";
+}
+.ss-j22:before {
+  content: "\e9ad";
+}
+.ss-mul:before {
+  content: "\e9ba";
+}
+.ss-wot:before {
+  content: "\e9c0";
+}
+.ss-br:before {
+  content: "\e9c1";
+}
+.ss-spg:before {
+  content: "\e9c8";
+}
+.ss-otp:before {
+  content: "\e9d5";
+}
+.ss-big:before {
+  content: "\e9d6";
+}
+.ss-mb2:before {
+  content: "\e9d9";
+}
+.ss-j25a:before {
+  content: "\e9db";
+}
+.ss-j25:before {
+  content: "\e9df";
+}
+.ss-pio:before {
+  content: "\e9e7";
+}
+.ss-fca:before {
+  content: "\e9f8";
+}
+.ss-mar:before {
+  content: "\e9f9";
+}
+.ss-soa:before {
+  content: "\ea20";
+}
+.ss-sds:before {
+  content: "\ea25";
+}
+.ss-mbc:before {
+  content: "\ea26";
+}
+/**
+ * Beginner */
+.ss-por:before {
+  content: "\e664";
+}
+.ss-p02:before,
+.ss-po2:before {
+  content: "\e665";
+}
+.ss-ptk:before {
+  content: "\e666";
+}
+.ss-s99:before {
+  content: "\e667";
+}
+.ss-s00:before {
+  content: "\e668";
+}
+.ss-w16:before {
+  content: "\e907";
+}
+.ss-w17:before {
+  content: "\e923";
+}
+/**
+ * Duel Decks */
+.ss-evg:before {
+  content: "\e669";
+}
+.ss-dd2:before {
+  content: "\e66a";
+}
+.ss-ddc:before {
+  content: "\e66b";
+}
+.ss-ddd:before {
+  content: "\e66c";
+}
+.ss-dde:before {
+  content: "\e66d";
+}
+.ss-ddf:before {
+  content: "\e66e";
+}
+.ss-ddg:before {
+  content: "\e66f";
+}
+.ss-ddh:before {
+  content: "\e670";
+}
+.ss-ddi:before {
+  content: "\e671";
+}
+.ss-ddj:before {
+  content: "\e672";
+}
+.ss-ddk:before {
+  content: "\e673";
+}
+.ss-ddl:before {
+  content: "\e674";
+}
+.ss-ddm:before {
+  content: "\e675";
+}
+.ss-ddn:before {
+  content: "\e676";
+}
+.ss-ddo:before {
+  content: "\e677";
+}
+.ss-ddp:before {
+  content: "\e698";
+}
+.ss-ddq:before {
+  content: "\e908";
+}
+.ss-ddr:before {
+  content: "\e90d";
+}
+.ss-td2:before {
+  content: "\e91c";
+}
+.ss-dds:before {
+  content: "\e921";
+}
+.ss-ddt:before {
+  content: "\e933";
+}
+.ss-ddu:before {
+  content: "\e93e";
+}
+/**
+ * From the Vault */
+.ss-drb:before {
+  content: "\e678";
+}
+.ss-v09:before {
+  content: "\e679";
+}
+.ss-v10:before {
+  content: "\e67a";
+}
+.ss-v11:before {
+  content: "\e67b";
+}
+.ss-v12:before {
+  content: "\e67c";
+}
+.ss-v13:before {
+  content: "\e67d";
+}
+.ss-v14:before {
+  content: "\e67e";
+}
+.ss-v15:before {
+  content: "\e905";
+}
+.ss-v16:before {
+  content: "\e906";
+}
+.ss-v0x:before {
+  content: "\e920";
+}
+.ss-v17:before {
+  content: "\e939";
+}
+/**
+ * Premium Deck Series */
+.ss-h09:before {
+  content: "\e67f";
+}
+.ss-pd2:before {
+  content: "\e680";
+}
+.ss-pd3:before {
+  content: "\e681";
+}
+.ss-md1:before {
+  content: "\e682";
+}
+/**
+ * Signature Spellbook */
+.ss-ss1:before {
+  content: "\e944";
+}
+.ss-ss2:before {
+  content: "\e95c";
+}
+.ss-ss3:before {
+  content: "\e96d";
+}
+/**
+ * Global Series */
+.ss-gs1:before {
+  content: "\e945";
+}
+/**
+ * Guild Kits */
+.ss-azorius:before {
+  content: "\e94e";
+}
+.ss-boros:before {
+  content: "\e94f";
+}
+.ss-dimir:before {
+  content: "\e950";
+}
+.ss-golgari:before {
+  content: "\e951";
+}
+.ss-gruul:before {
+  content: "\e952";
+}
+.ss-izzet:before {
+  content: "\e953";
+}
+.ss-orzhov:before {
+  content: "\e954";
+}
+.ss-rakdos:before {
+  content: "\e955";
+}
+.ss-selesnya:before {
+  content: "\e956";
+}
+.ss-simic:before {
+  content: "\e957";
+}
+/**
+ * Other Supplemental Products */
+.ss-gnt:before {
+  content: "\e94d";
+}
+.ss-gn2:before {
+  content: "\e964";
+}
+.ss-tsr:before {
+  content: "\e976";
+}
+.ss-dmr:before {
+  content: "\e9a4";
+}
+.ss-gn3:before {
+  content: "\e9a5";
+}
+.ss-ltr:before {
+  content: "\e9af";
+}
+.ss-who:before {
+  content: "\e9b0";
+}
+.ss-rvr:before {
+  content: "\e9bb";
+}
+.ss-pip:before {
+  content: "\e9c3";
+}
+.ss-clu:before {
+  content: "\e9cb";
+}
+.ss-acr:before {
+  content: "\e9ce";
+}
+.ss-mh3:before {
+  content: "\e9cf";
+}
+.ss-inr:before {
+  content: "\e9e2";
+}
+.ss-spe:before {
+  content: "\e9f3";
+}
+.ss-tle:before {
+  content: "\ea0b";
+}
+.ss-pza:before {
+  content: "\ea08";
+}
+/**
+ * Promotional */
+.ss-pgru:before {
+  content: "\e683";
+}
+.ss-pmtg1:before {
+  content: "\e684";
+}
+.ss-default:before,
+.ss-pmtg2:before {
+  content: "\e685";
+}
+.ss-pleaf:before {
+  content: "\e686";
+}
+.ss-star:before,
+.ss-pmei:before,
+.ss-htr:before,
+.ss-htr17:before {
+  content: "\e687";
+}
+.ss-parl:before {
+  content: "\e688";
+}
+.ss-dpa:before {
+  content: "\e689";
+}
+.ss-pbook:before {
+  content: "\e68a";
+}
+.ss-past:before {
+  content: "\e68b";
+}
+.ss-parl2:before {
+  content: "\e68c";
+}
+.ss-exp:before {
+  content: "\e69a";
+}
+.ss-psal:before,
+.ss-phuk:before,
+.ss-psalvat05:before {
+  content: "\e909";
+}
+.ss-psalvat11:before {
+  content: "\e90a";
+}
+.ss-mps:before,
+.ss-mp1:before {
+  content: "\e913";
+}
+.ss-pxbox:before {
+  content: "\e915";
+}
+.ss-pmps:before {
+  content: "\e919";
+}
+.ss-pmpu:before {
+  content: "\e91a";
+}
+.ss-mp2:before {
+  content: "\e922";
+}
+.ss-pidw:before {
+  content: "\e92c";
+}
+.ss-pdrc:before {
+  content: "\e932";
+}
+.ss-pheart:before {
+  content: "\e936";
+}
+.ss-h17:before {
+  content: "\e938";
+}
+.ss-pdep:before {
+  content: "\e93a";
+}
+.ss-psdg:before,
+.ss-psega:before {
+  content: "\e93b";
+}
+.ss-ptsa:before {
+  content: "\e93c";
+}
+.ss-mtga:before,
+.ss-parl3:before {
+  content: "\e943";
+}
+.ss-med:before {
+  content: "\e94c";
+}
+.ss-ptg:before {
+  content: "\e965";
+}
+.ss-archie:before,
+.ss-j20:before {
+  content: "\e96a";
+}
+.ss-zne:before {
+  content: "\e97a";
+}
+.ss-bot:before {
+  content: "\e99e";
+}
+.ss-rex:before {
+  content: "\e9c4";
+}
+.ss-eos:before {
+  content: "\ea00";
+}
+.ss-sta-jpn:before {
+  content: "\e9fc";
+}
+.ss-soa-jpn:before {
+  content: "\ea21";
+}
+/**
+ * Secret Lairs */
+.ss-slu:before {
+  content: "\e687";
+}
+.ss-sld:before {
+  content: "\e687";
+}
+.ss-psld:before {
+  content: "\e687";
+}
+.ss-sld2:before {
+  content: "\e9bc";
+}
+.ss-slz:before {
+  content: "\ea28";
+}
+/**
+ * Digital */
+.ss-me1:before {
+  content: "\e68d";
+}
+.ss-me2:before {
+  content: "\e68e";
+}
+.ss-me3:before {
+  content: "\e68f";
+}
+.ss-me4:before {
+  content: "\e690";
+}
+.ss-tpr:before {
+  content: "\e694";
+}
+.ss-vma:before {
+  content: "\e696";
+}
+.ss-pz1:before,
+.ss-xlcu:before {
+  content: "\e90c";
+}
+.ss-mtgo:before,
+.ss-modo:before,
+.ss-pmodo:before {
+  content: "\e91b";
+}
+.ss-duels:before,
+.ss-xduels:before {
+  content: "\e91d";
+}
+.ss-td0:before,
+.ss-xmods:before {
+  content: "\e91e";
+}
+.ss-pz2:before {
+  content: "\e91f";
+}
+.ss-ha1:before {
+  content: "\e96b";
+}
+.ss-akr:before {
+  content: "\e970";
+}
+.ss-klr:before {
+  content: "\e97c";
+}
+.ss-y22:before,
+.ss-ymid:before,
+.ss-yneo:before,
+.ss-ysnc:before {
+  content: "\e989";
+}
+.ss-hbg:before {
+  content: "\e9a6";
+}
+.ss-y23:before,
+.ss-ybro:before,
+.ss-ydmu:before,
+.ss-yone:before {
+  content: "\e9a7";
+}
+.ss-sir:before {
+  content: "\e9b1";
+}
+.ss-sis:before {
+  content: "\e9b2";
+}
+.ss-ea1:before {
+  content: "\e9b4";
+}
+.ss-y24:before,
+.ss-ylci:before,
+.ss-ymkm:before,
+.ss-yotj:before,
+.ss-ywoe:before {
+  content: "\e9bd";
+}
+.ss-y25:before,
+.ss-yblb:before,
+.ss-ydft:before,
+.ss-ydsk:before,
+.ss-ytdm:before,
+.ss-yeoe:before {
+  content: "\e9da";
+}
+.ss-pma:before {
+  content: "\ea01";
+}
+.ss-pm2:before {
+  content: "\ea02";
+}
+.ss-dvk:before {
+  content: "\ea03";
+}
+.ss-om1:before {
+  content: "\ea0e";
+}
+.ss-omb:before {
+  content: "\ea10";
+}
+.ss-y26:before {
+  content: "\ea1b";
+}
+/**
+ * Un-serious */
+.ss-ugl:before {
+  content: "\e691";
+}
+.ss-unh:before {
+  content: "\e692";
+}
+.ss-ust:before {
+  content: "\e930";
+}
+.ss-und:before {
+  content: "\e96c";
+}
+.ss-unf:before {
+  content: "\e98a";
+}
+.ss-una:before {
+  content: "\e9be";
+}
+/**
+ * Unofficial */
+.ss-ced:before,
+.ss-xcle:before {
+  content: "\e926";
+}
+.ss-cei:before,
+.ss-xice:before {
+  content: "\e927";
+}
+.ss-x2ps:before {
+  content: "\e928";
+}
+.ss-x4ea:before {
+  content: "\e929";
+}
+.ss-papac:before {
+  content: "\e92a";
+}
+.ss-peuro:before {
+  content: "\e92b";
+}
+.ss-pfnm:before {
+  content: "\e937";
+}
+.ss-30a:before {
+  content: "\e9aa";
+}
+/**
+ * Generated by tools/scryfall-sync.js from the Scryfall set list. Do not edit by hand.
+ */
+/**
+ * Set symbols imported from Scryfall (https://scryfall.com) */
+/**
+ * Aliases: Scryfall set codes mapped to the symbol Scryfall uses for them */
+.ss-4bb:before {
+  content: "\e604";
+}
+.ss-aa1:before {
+  content: "\e943";
+}
+.ss-aa2:before {
+  content: "\e943";
+}
+.ss-aa3:before {
+  content: "\e943";
+}
+.ss-aa4:before {
+  content: "\e943";
+}
+.ss-aacr:before {
+  content: "\e9ce";
+}
+.ss-aafr:before {
+  content: "\e972";
+}
+.ss-ablb:before {
+  content: "\e9cd";
+}
+.ss-abro:before {
+  content: "\e99d";
+}
+.ss-aclb:before {
+  content: "\e991";
+}
+.ss-acmm:before {
+  content: "\e9b5";
+}
+.ss-adft:before {
+  content: "\e9e0";
+}
+.ss-admu:before {
+  content: "\e993";
+}
+.ss-adsk:before {
+  content: "\e9d7";
+}
+.ss-aecl:before {
+  content: "\ea04";
+}
+.ss-aeoe:before {
+  content: "\e9f0";
+}
+.ss-afdn:before {
+  content: "\e9d8";
+}
+.ss-afic:before {
+  content: "\e9f5";
+}
+.ss-afin:before {
+  content: "\e9ed";
+}
+.ss-afra:before {
+  content: "\ea22";
+}
+.ss-ahob:before {
+  content: "\ea19";
+}
+.ss-ahoc:before {
+  content: "\ea1e";
+}
+.ss-ainr:before {
+  content: "\e9e2";
+}
+.ss-ajmp:before {
+  content: "\e96f";
+}
+.ss-akhm:before {
+  content: "\e974";
+}
+.ss-alci:before {
+  content: "\e9c2";
+}
+.ss-altc:before {
+  content: "\e9b6";
+}
+.ss-altr:before {
+  content: "\e9af";
+}
+.ss-amh1:before {
+  content: "\e95b";
+}
+.ss-amh2:before {
+  content: "\e97b";
+}
+.ss-amh3:before {
+  content: "\e9cf";
+}
+.ss-amid:before {
+  content: "\e978";
+}
+.ss-amkm:before {
+  content: "\e9c9";
+}
+.ss-amom:before {
+  content: "\e9a2";
+}
+.ss-amsh:before {
+  content: "\ea1a";
+}
+.ss-ana:before {
+  content: "\e943";
+}
+.ss-anb:before {
+  content: "\e943";
+}
+.ss-aneo:before {
+  content: "\e98c";
+}
+.ss-aone:before {
+  content: "\e9a1";
+}
+.ss-aotj:before {
+  content: "\e9cc";
+}
+.ss-asnc:before {
+  content: "\e98b";
+}
+.ss-asos:before {
+  content: "\ea18";
+}
+.ss-aspm:before {
+  content: "\e9f1";
+}
+.ss-astx:before {
+  content: "\e975";
+}
+.ss-atdm:before {
+  content: "\e9e6";
+}
+.ss-atla:before {
+  content: "\e9fb";
+}
+.ss-atle:before {
+  content: "\ea0b";
+}
+.ss-atmt:before {
+  content: "\ea06";
+}
+.ss-atrc:before {
+  content: "\ea24";
+}
+.ss-atrk:before {
+  content: "\ea23";
+}
+.ss-avow:before {
+  content: "\e977";
+}
+.ss-awoe:before {
+  content: "\e9ae";
+}
+.ss-aznr:before {
+  content: "\e963";
+}
+.ss-bchr:before {
+  content: "\e65e";
+}
+.ss-cmb1:before {
+  content: "\e971";
+}
+.ss-cmb2:before {
+  content: "\e971";
+}
+.ss-cp1:before {
+  content: "\e687";
+}
+.ss-cp2:before {
+  content: "\e687";
+}
+.ss-cp3:before {
+  content: "\e687";
+}
+.ss-cst:before {
+  content: "\e61b";
+}
+.ss-dbl:before {
+  content: "\e687";
+}
+.ss-dci:before {
+  content: "\e688";
+}
+.ss-dd1:before {
+  content: "\e669";
+}
+.ss-dvd:before {
+  content: "\e66b";
+}
+.ss-ea2:before {
+  content: "\e943";
+}
+.ss-ea3:before {
+  content: "\e943";
+}
+.ss-f01:before {
+  content: "\e688";
+}
+.ss-f02:before {
+  content: "\e688";
+}
+.ss-f03:before {
+  content: "\e688";
+}
+.ss-f04:before {
+  content: "\e688";
+}
+.ss-f05:before {
+  content: "\e688";
+}
+.ss-f06:before {
+  content: "\e688";
+}
+.ss-f07:before {
+  content: "\e688";
+}
+.ss-f08:before {
+  content: "\e688";
+}
+.ss-f09:before {
+  content: "\e688";
+}
+.ss-f10:before {
+  content: "\e688";
+}
+.ss-f11:before {
+  content: "\e687";
+}
+.ss-f12:before {
+  content: "\e687";
+}
+.ss-f13:before {
+  content: "\e687";
+}
+.ss-f14:before {
+  content: "\e687";
+}
+.ss-f15:before {
+  content: "\e687";
+}
+.ss-f16:before {
+  content: "\e687";
+}
+.ss-f17:before {
+  content: "\e687";
+}
+.ss-f18:before {
+  content: "\e687";
+}
+.ss-fbb:before {
+  content: "\e603";
+}
+.ss-fbro:before {
+  content: "\e99d";
+}
+.ss-fclu:before {
+  content: "\e9cb";
+}
+.ss-fdmu:before {
+  content: "\e993";
+}
+.ss-ffdn:before {
+  content: "\e9d8";
+}
+.ss-fj22:before {
+  content: "\e9ad";
+}
+.ss-fj25:before {
+  content: "\e9df";
+}
+.ss-fjmp:before {
+  content: "\e96f";
+}
+.ss-fltr:before {
+  content: "\e9af";
+}
+.ss-fmom:before {
+  content: "\e9a2";
+}
+.ss-fmsc:before {
+  content: "\ea1f";
+}
+.ss-fnm:before {
+  content: "\e685";
+}
+.ss-fone:before {
+  content: "\e9a1";
+}
+.ss-ftla:before {
+  content: "\e9fb";
+}
+.ss-ftmc:before {
+  content: "\ea15";
+}
+.ss-g00:before {
+  content: "\e688";
+}
+.ss-g01:before {
+  content: "\e688";
+}
+.ss-g02:before {
+  content: "\e688";
+}
+.ss-g03:before {
+  content: "\e688";
+}
+.ss-g04:before {
+  content: "\e688";
+}
+.ss-g05:before {
+  content: "\e688";
+}
+.ss-g06:before {
+  content: "\e688";
+}
+.ss-g07:before {
+  content: "\e688";
+}
+.ss-g08:before {
+  content: "\e688";
+}
+.ss-g09:before {
+  content: "\e688";
+}
+.ss-g10:before {
+  content: "\e688";
+}
+.ss-g11:before {
+  content: "\e688";
+}
+.ss-g17:before {
+  content: "\e687";
+}
+.ss-g18:before {
+  content: "\e941";
+}
+.ss-g99:before {
+  content: "\e685";
+}
+.ss-gdy:before {
+  content: "\e687";
+}
+.ss-gvl:before {
+  content: "\e66c";
+}
+.ss-h1r:before {
+  content: "\e95b";
+}
+.ss-h2r:before {
+  content: "\e97b";
+}
+.ss-ha2:before {
+  content: "\e96b";
+}
+.ss-ha3:before {
+  content: "\e96b";
+}
+.ss-ha4:before {
+  content: "\e96b";
+}
+.ss-ha5:before {
+  content: "\e96b";
+}
+.ss-ha6:before {
+  content: "\e96b";
+}
+.ss-ha7:before {
+  content: "\e96b";
+}
+.ss-hho:before {
+  content: "\e687";
+}
+.ss-itp:before {
+  content: "\e928";
+}
+.ss-j12:before {
+  content: "\e687";
+}
+.ss-j13:before {
+  content: "\e687";
+}
+.ss-j14:before {
+  content: "\e687";
+}
+.ss-j15:before {
+  content: "\e687";
+}
+.ss-j16:before {
+  content: "\e687";
+}
+.ss-j17:before {
+  content: "\e687";
+}
+.ss-j18:before {
+  content: "\e687";
+}
+.ss-j19:before {
+  content: "\e687";
+}
+.ss-jgp:before {
+  content: "\e685";
+}
+.ss-jp1:before {
+  content: "\e685";
+}
+.ss-jtla:before {
+  content: "\e9fb";
+}
+.ss-jvc:before {
+  content: "\e66a";
+}
+.ss-l12:before {
+  content: "\e685";
+}
+.ss-l13:before {
+  content: "\e685";
+}
+.ss-l14:before {
+  content: "\e685";
+}
+.ss-l15:before {
+  content: "\e685";
+}
+.ss-l16:before {
+  content: "\e685";
+}
+.ss-l17:before {
+  content: "\e685";
+}
+.ss-lmar:before {
+  content: "\e687";
+}
+.ss-macr:before {
+  content: "\e9ce";
+}
+.ss-mafr:before {
+  content: "\e972";
+}
+.ss-mbro:before {
+  content: "\e99d";
+}
+.ss-mclb:before {
+  content: "\e991";
+}
+.ss-mdmu:before {
+  content: "\e993";
+}
+.ss-mgb:before {
+  content: "\e61d";
+}
+.ss-mkhm:before {
+  content: "\e974";
+}
+.ss-mltr:before {
+  content: "\e9af";
+}
+.ss-mmh2:before {
+  content: "\e97b";
+}
+.ss-mmid:before {
+  content: "\e978";
+}
+.ss-mneo:before {
+  content: "\e98c";
+}
+.ss-mone:before {
+  content: "\e9a1";
+}
+.ss-mpr:before {
+  content: "\e688";
+}
+.ss-msnc:before {
+  content: "\e98b";
+}
+.ss-mstx:before {
+  content: "\e975";
+}
+.ss-mvow:before {
+  content: "\e977";
+}
+.ss-mznr:before {
+  content: "\e963";
+}
+.ss-o90p:before {
+  content: "\e687";
+}
+.ss-oafc:before {
+  content: "\e981";
+}
+.ss-oafr:before {
+  content: "\e972";
+}
+.ss-oana:before {
+  content: "\e943";
+}
+.ss-oarc:before {
+  content: "\e657";
+}
+.ss-oc13:before {
+  content: "\e65b";
+}
+.ss-oc14:before {
+  content: "\e65d";
+}
+.ss-oc15:before {
+  content: "\e900";
+}
+.ss-oc16:before {
+  content: "\e9e5";
+}
+.ss-oc17:before {
+  content: "\e934";
+}
+.ss-oc18:before {
+  content: "\e946";
+}
+.ss-oc19:before {
+  content: "\e95f";
+}
+.ss-oc20:before {
+  content: "\e966";
+}
+.ss-oc21:before {
+  content: "\e97e";
+}
+.ss-oclb:before {
+  content: "\e991";
+}
+.ss-ocm1:before {
+  content: "\e65a";
+}
+.ss-ocmd:before {
+  content: "\e658";
+}
+.ss-oe01:before {
+  content: "\e92d";
+}
+.ss-ohop:before {
+  content: "\e656";
+}
+.ss-olep:before {
+  content: "\e687";
+}
+.ss-olgc:before {
+  content: "\e687";
+}
+.ss-omic:before {
+  content: "\e985";
+}
+.ss-opc2:before {
+  content: "\e659";
+}
+.ss-opca:before {
+  content: "\e911";
+}
+.ss-ounk:before {
+  content: "\e971";
+}
+.ss-ovnt:before {
+  content: "\e687";
+}
+.ss-ovoc:before {
+  content: "\e986";
+}
+.ss-p03:before {
+  content: "\e688";
+}
+.ss-p04:before {
+  content: "\e688";
+}
+.ss-p05:before {
+  content: "\e688";
+}
+.ss-p06:before {
+  content: "\e688";
+}
+.ss-p07:before {
+  content: "\e685";
+}
+.ss-p08:before {
+  content: "\e685";
+}
+.ss-p09:before {
+  content: "\e685";
+}
+.ss-p10:before {
+  content: "\e685";
+}
+.ss-p10e:before {
+  content: "\e60b";
+}
+.ss-p11:before {
+  content: "\e685";
+}
+.ss-p15a:before {
+  content: "\e685";
+}
+.ss-p22:before {
+  content: "\e96a";
+}
+.ss-p23:before {
+  content: "\e96a";
+}
+.ss-p2hg:before {
+  content: "\e688";
+}
+.ss-p30a:before {
+  content: "\e687";
+}
+.ss-p30h:before {
+  content: "\e687";
+}
+.ss-p30m:before {
+  content: "\e687";
+}
+.ss-p30t:before {
+  content: "\e687";
+}
+.ss-p5dn:before {
+  content: "\e633";
+}
+.ss-p8ed:before {
+  content: "\e609";
+}
+.ss-p9ed:before {
+  content: "\e60a";
+}
+.ss-pa1:before {
+  content: "\e943";
+}
+.ss-paer:before {
+  content: "\e90f";
+}
+.ss-pafr:before {
+  content: "\e972";
+}
+.ss-pakh:before {
+  content: "\e914";
+}
+.ss-pal00:before {
+  content: "\e68c";
+}
+.ss-pal01:before {
+  content: "\e68c";
+}
+.ss-pal02:before {
+  content: "\e688";
+}
+.ss-pal03:before {
+  content: "\e688";
+}
+.ss-pal04:before {
+  content: "\e688";
+}
+.ss-pal05:before {
+  content: "\e688";
+}
+.ss-pal06:before {
+  content: "\e688";
+}
+.ss-pal99:before {
+  content: "\e622";
+}
+.ss-pala:before {
+  content: "\e641";
+}
+.ss-palp:before {
+  content: "\e92a";
+}
+.ss-pana:before {
+  content: "\e943";
+}
+.ss-papc:before {
+  content: "\e62a";
+}
+.ss-parb:before {
+  content: "\e643";
+}
+.ss-pavr:before {
+  content: "\e64c";
+}
+.ss-pbbd:before {
+  content: "\e942";
+}
+.ss-pbfz:before {
+  content: "\e699";
+}
+.ss-pbig:before {
+  content: "\e9d6";
+}
+.ss-pblb:before {
+  content: "\e9cd";
+}
+.ss-pbng:before {
+  content: "\e651";
+}
+.ss-pbok:before {
+  content: "\e635";
+}
+.ss-pbro:before {
+  content: "\e99d";
+}
+.ss-pcbb:before {
+  content: "\e687";
+}
+.ss-pcel:before {
+  content: "\e687";
+}
+.ss-pchk:before {
+  content: "\e634";
+}
+.ss-pclb:before {
+  content: "\e991";
+}
+.ss-pcmd:before {
+  content: "\e658";
+}
+.ss-pcmp:before {
+  content: "\e685";
+}
+.ss-pcmr:before {
+  content: "\e969";
+}
+.ss-pcns:before {
+  content: "\e65c";
+}
+.ss-pcon:before {
+  content: "\e642";
+}
+.ss-pcsp:before {
+  content: "\e61b";
+}
+.ss-pdft:before {
+  content: "\e9e0";
+}
+.ss-pdgm:before {
+  content: "\e64f";
+}
+.ss-pdis:before {
+  content: "\e639";
+}
+.ss-pdka:before {
+  content: "\e64b";
+}
+.ss-pdmu:before {
+  content: "\e993";
+}
+.ss-pdom:before {
+  content: "\e93f";
+}
+.ss-pdp10:before {
+  content: "\e689";
+}
+.ss-pdp12:before {
+  content: "\e685";
+}
+.ss-pdp13:before {
+  content: "\e60f";
+}
+.ss-pdp14:before {
+  content: "\e610";
+}
+.ss-pdp15:before {
+  content: "\e611";
+}
+.ss-pdsk:before {
+  content: "\e9d7";
+}
+.ss-pdst:before {
+  content: "\e632";
+}
+.ss-pdtk:before {
+  content: "\e693";
+}
+.ss-pdtp:before {
+  content: "\e915";
+}
+.ss-pecl:before {
+  content: "\ea04";
+}
+.ss-peld:before {
+  content: "\e95e";
+}
+.ss-pelp:before {
+  content: "\e92b";
+}
+.ss-pemn:before {
+  content: "\e90b";
+}
+.ss-peoe:before {
+  content: "\e9f0";
+}
+.ss-peve:before {
+  content: "\e640";
+}
+.ss-pewk:before {
+  content: "\e687";
+}
+.ss-pexo:before {
+  content: "\e621";
+}
+.ss-pf19:before {
+  content: "\e687";
+}
+.ss-pf20:before {
+  content: "\e687";
+}
+.ss-pf23:before {
+  content: "\e687";
+}
+.ss-pf24:before {
+  content: "\e687";
+}
+.ss-pf25:before {
+  content: "\e687";
+}
+.ss-pf26:before {
+  content: "\e687";
+}
+.ss-pf27:before {
+  content: "\e687";
+}
+.ss-pfdn:before {
+  content: "\e9d8";
+}
+.ss-pfin:before {
+  content: "\e9ed";
+}
+.ss-pfra:before {
+  content: "\ea22";
+}
+.ss-pfrf:before {
+  content: "\e654";
+}
+.ss-pfut:before {
+  content: "\e63c";
+}
+.ss-pgpt:before {
+  content: "\e638";
+}
+.ss-pgpx:before {
+  content: "\e687";
+}
+.ss-pgrn:before {
+  content: "\e94b";
+}
+.ss-pgtc:before {
+  content: "\e64e";
+}
+.ss-ph17:before {
+  content: "\e687";
+}
+.ss-ph18:before {
+  content: "\e687";
+}
+.ss-ph19:before {
+  content: "\e687";
+}
+.ss-ph20:before {
+  content: "\e687";
+}
+.ss-ph21:before {
+  content: "\e687";
+}
+.ss-ph22:before {
+  content: "\e687";
+}
+.ss-ph23:before {
+  content: "\e687";
+}
+.ss-phel:before {
+  content: "\e64c";
+}
+.ss-phop:before {
+  content: "\e688";
+}
+.ss-phou:before {
+  content: "\e924";
+}
+.ss-phpr:before {
+  content: "\e68a";
+}
+.ss-phtr:before {
+  content: "\e687";
+}
+.ss-piko:before {
+  content: "\e962";
+}
+.ss-pinv:before {
+  content: "\e628";
+}
+.ss-pisd:before {
+  content: "\e64a";
+}
+.ss-pj21:before {
+  content: "\e96a";
+}
+.ss-pjas:before {
+  content: "\e688";
+}
+.ss-pjjt:before {
+  content: "\e688";
+}
+.ss-pjou:before {
+  content: "\e652";
+}
+.ss-pjsc:before {
+  content: "\e687";
+}
+.ss-pjse:before {
+  content: "\e688";
+}
+.ss-pjud:before {
+  content: "\e62d";
+}
+.ss-pkhm:before {
+  content: "\e974";
+}
+.ss-pkld:before {
+  content: "\e90e";
+}
+.ss-pktk:before {
+  content: "\e653";
+}
+.ss-pl21:before {
+  content: "\e687";
+}
+.ss-pl22:before {
+  content: "\e687";
+}
+.ss-pl23:before {
+  content: "\e687";
+}
+.ss-pl24:before {
+  content: "\e687";
+}
+.ss-pl25:before {
+  content: "\e687";
+}
+.ss-pl26:before {
+  content: "\e687";
+}
+.ss-plci:before {
+  content: "\e9c2";
+}
+.ss-plg20:before {
+  content: "\e687";
+}
+.ss-plg21:before {
+  content: "\e687";
+}
+.ss-plg22:before {
+  content: "\e687";
+}
+.ss-plg24:before {
+  content: "\e687";
+}
+.ss-plg25:before {
+  content: "\e687";
+}
+.ss-plgm:before {
+  content: "\e685";
+}
+.ss-plgn:before {
+  content: "\e62f";
+}
+.ss-plny:before {
+  content: "\e687";
+}
+.ss-plrw:before {
+  content: "\e63d";
+}
+.ss-plst:before {
+  content: "\e971";
+}
+.ss-pltc:before {
+  content: "\e687";
+}
+.ss-pltr:before {
+  content: "\e9af";
+}
+.ss-pm10:before {
+  content: "\e60c";
+}
+.ss-pm11:before {
+  content: "\e60d";
+}
+.ss-pm12:before {
+  content: "\e60e";
+}
+.ss-pm13:before {
+  content: "\e60f";
+}
+.ss-pm14:before {
+  content: "\e610";
+}
+.ss-pm15:before {
+  content: "\e611";
+}
+.ss-pm19:before {
+  content: "\e941";
+}
+.ss-pm20:before {
+  content: "\e95d";
+}
+.ss-pm21:before {
+  content: "\e960";
+}
+.ss-pmat:before {
+  content: "\e9a3";
+}
+.ss-pmbs:before {
+  content: "\e648";
+}
+.ss-pmda:before {
+  content: "\e687";
+}
+.ss-pmh1:before {
+  content: "\e95b";
+}
+.ss-pmh2:before {
+  content: "\e97b";
+}
+.ss-pmh3:before {
+  content: "\e9cf";
+}
+.ss-pmic:before {
+  content: "\e68b";
+}
+.ss-pmid:before {
+  content: "\e978";
+}
+.ss-pmkm:before {
+  content: "\e9c9";
+}
+.ss-pmmq:before {
+  content: "\e625";
+}
+.ss-pmoa:before {
+  content: "\e91b";
+}
+.ss-pmom:before {
+  content: "\e9a2";
+}
+.ss-pmor:before {
+  content: "\e63e";
+}
+.ss-pmps06:before {
+  content: "\e685";
+}
+.ss-pmps07:before {
+  content: "\e919";
+}
+.ss-pmps08:before {
+  content: "\e919";
+}
+.ss-pmps09:before {
+  content: "\e919";
+}
+.ss-pmps10:before {
+  content: "\e919";
+}
+.ss-pmps11:before {
+  content: "\e919";
+}
+.ss-pmrd:before {
+  content: "\e631";
+}
+.ss-pnat:before {
+  content: "\e687";
+}
+.ss-pncc:before {
+  content: "\e98e";
+}
+.ss-pnem:before {
+  content: "\e626";
+}
+.ss-pneo:before {
+  content: "\e98c";
+}
+.ss-pnph:before {
+  content: "\e649";
+}
+.ss-pody:before {
+  content: "\e62b";
+}
+.ss-pogw:before {
+  content: "\e901";
+}
+.ss-pone:before {
+  content: "\e9a1";
+}
+.ss-pons:before {
+  content: "\e62e";
+}
+.ss-pori:before {
+  content: "\e697";
+}
+.ss-potj:before {
+  content: "\e9cc";
+}
+.ss-ppc1:before {
+  content: "\e611";
+}
+.ss-ppcy:before {
+  content: "\e627";
+}
+.ss-pplc:before {
+  content: "\e63b";
+}
+.ss-ppls:before {
+  content: "\e629";
+}
+.ss-ppp1:before {
+  content: "\e687";
+}
+.ss-ppro:before {
+  content: "\e687";
+}
+.ss-pptk:before {
+  content: "\e666";
+}
+.ss-pr2:before {
+  content: "\e688";
+}
+.ss-pr23:before {
+  content: "\e687";
+}
+.ss-prav:before {
+  content: "\e637";
+}
+.ss-prcq:before {
+  content: "\e687";
+}
+.ss-pred:before {
+  content: "\e685";
+}
+.ss-prix:before {
+  content: "\e92f";
+}
+.ss-prm:before {
+  content: "\e91b";
+}
+.ss-prna:before {
+  content: "\e959";
+}
+.ss-proe:before {
+  content: "\e646";
+}
+.ss-prtr:before {
+  content: "\e64d";
+}
+.ss-prw2:before {
+  content: "\e959";
+}
+.ss-prwk:before {
+  content: "\e94b";
+}
+.ss-ps11:before {
+  content: "\e909";
+}
+.ss-ps14:before {
+  content: "\e685";
+}
+.ss-ps15:before {
+  content: "\e697";
+}
+.ss-ps16:before {
+  content: "\e685";
+}
+.ss-ps17:before {
+  content: "\e685";
+}
+.ss-ps18:before {
+  content: "\e687";
+}
+.ss-ps19:before {
+  content: "\e95a";
+}
+.ss-pscg:before {
+  content: "\e630";
+}
+.ss-psdc:before {
+  content: "\e685";
+}
+.ss-pshm:before {
+  content: "\e63f";
+}
+.ss-psnc:before {
+  content: "\e98b";
+}
+.ss-psoi:before {
+  content: "\e902";
+}
+.ss-psok:before {
+  content: "\e636";
+}
+.ss-psom:before {
+  content: "\e647";
+}
+.ss-psos:before {
+  content: "\ea18";
+}
+.ss-pspl:before {
+  content: "\e687";
+}
+.ss-pspm:before {
+  content: "\e9f1";
+}
+.ss-pss1:before {
+  content: "\e699";
+}
+.ss-pss2:before {
+  content: "\e687";
+}
+.ss-pss3:before {
+  content: "\e687";
+}
+.ss-pss4:before {
+  content: "\e687";
+}
+.ss-pss5:before {
+  content: "\e687";
+}
+.ss-pssc:before {
+  content: "\e685";
+}
+.ss-psth:before {
+  content: "\e620";
+}
+.ss-pstx:before {
+  content: "\e975";
+}
+.ss-psus:before {
+  content: "\e688";
+}
+.ss-psvc:before {
+  content: "\e687";
+}
+.ss-ptbro:before {
+  content: "\e99d";
+}
+.ss-ptc:before {
+  content: "\e685";
+}
+.ss-ptdm:before {
+  content: "\e9e6";
+}
+.ss-ptdmu:before {
+  content: "\e993";
+}
+.ss-pthb:before {
+  content: "\e961";
+}
+.ss-pths:before {
+  content: "\e650";
+}
+.ss-ptkdf:before {
+  content: "\e693";
+}
+.ss-ptla:before {
+  content: "\e9fb";
+}
+.ss-ptmp:before {
+  content: "\e61f";
+}
+.ss-ptor:before {
+  content: "\e62c";
+}
+.ss-ptsnc:before {
+  content: "\e98b";
+}
+.ss-ptsp:before {
+  content: "\e63a";
+}
+.ss-ptsr:before {
+  content: "\e976";
+}
+.ss-puds:before {
+  content: "\e624";
+}
+.ss-pulg:before {
+  content: "\e623";
+}
+.ss-puma:before {
+  content: "\e958";
+}
+.ss-punh:before {
+  content: "\e692";
+}
+.ss-purl:before {
+  content: "\e687";
+}
+.ss-pusg:before {
+  content: "\e622";
+}
+.ss-pust:before {
+  content: "\e930";
+}
+.ss-pvan:before {
+  content: "\e655";
+}
+.ss-pvow:before {
+  content: "\e977";
+}
+.ss-pw11:before {
+  content: "\e687";
+}
+.ss-pw12:before {
+  content: "\e687";
+}
+.ss-pw21:before {
+  content: "\e687";
+}
+.ss-pw22:before {
+  content: "\e687";
+}
+.ss-pw23:before {
+  content: "\e687";
+}
+.ss-pw24:before {
+  content: "\e687";
+}
+.ss-pw25:before {
+  content: "\e687";
+}
+.ss-pw26:before {
+  content: "\e687";
+}
+.ss-pw27:before {
+  content: "\e687";
+}
+.ss-pwar:before {
+  content: "\e95a";
+}
+.ss-pwcs:before {
+  content: "\e687";
+}
+.ss-pwoe:before {
+  content: "\e9ae";
+}
+.ss-pwor:before {
+  content: "\e685";
+}
+.ss-pwos:before {
+  content: "\e685";
+}
+.ss-pwwk:before {
+  content: "\e645";
+}
+.ss-pxln:before {
+  content: "\e92e";
+}
+.ss-pxtc:before {
+  content: "\e92e";
+}
+.ss-pzen:before {
+  content: "\e644";
+}
+.ss-pznr:before {
+  content: "\e963";
+}
+.ss-q06:before {
+  content: "\e687";
+}
+.ss-q07:before {
+  content: "\e687";
+}
+.ss-rfin:before {
+  content: "\e9ed";
+}
+.ss-rqs:before {
+  content: "\e685";
+}
+.ss-sbro:before {
+  content: "\e99d";
+}
+.ss-sch:before {
+  content: "\e687";
+}
+.ss-skhm:before {
+  content: "\e974";
+}
+.ss-slc:before {
+  content: "\e687";
+}
+.ss-slci:before {
+  content: "\e9c2";
+}
+.ss-slp:before {
+  content: "\e687";
+}
+.ss-slx:before {
+  content: "\e687";
+}
+.ss-smh3:before {
+  content: "\e9cf";
+}
+.ss-smid:before {
+  content: "\e978";
+}
+.ss-smom:before {
+  content: "\e9a2";
+}
+.ss-smsh:before {
+  content: "\ea1a";
+}
+.ss-sneo:before {
+  content: "\e98c";
+}
+.ss-sstx:before {
+  content: "\e975";
+}
+.ss-stla:before {
+  content: "\e9fb";
+}
+.ss-sum:before {
+  content: "\e605";
+}
+.ss-sunf:before {
+  content: "\e98a";
+}
+.ss-svow:before {
+  content: "\e977";
+}
+.ss-sznr:before {
+  content: "\e963";
+}
+.ss-t10e:before {
+  content: "\e60b";
+}
+.ss-t2x2:before {
+  content: "\e99c";
+}
+.ss-t2xm:before {
+  content: "\e96e";
+}
+.ss-t30a:before {
+  content: "\e9aa";
+}
+.ss-t40k:before {
+  content: "\e998";
+}
+.ss-ta25:before {
+  content: "\e93d";
+}
+.ss-tacr:before {
+  content: "\e9ce";
+}
+.ss-taer:before {
+  content: "\e90f";
+}
+.ss-tafc:before {
+  content: "\e981";
+}
+.ss-tafr:before {
+  content: "\e972";
+}
+.ss-takh:before {
+  content: "\e914";
+}
+.ss-tala:before {
+  content: "\e641";
+}
+.ss-tarb:before {
+  content: "\e643";
+}
+.ss-tavr:before {
+  content: "\e64c";
+}
+.ss-tbbd:before {
+  content: "\e942";
+}
+.ss-tbfz:before {
+  content: "\e699";
+}
+.ss-tbig:before {
+  content: "\e9d6";
+}
+.ss-tblb:before {
+  content: "\e9cd";
+}
+.ss-tblc:before {
+  content: "\e9d4";
+}
+.ss-tbng:before {
+  content: "\e651";
+}
+.ss-tbot:before {
+  content: "\e99e";
+}
+.ss-tbrc:before {
+  content: "\e99f";
+}
+.ss-tbro:before {
+  content: "\e99d";
+}
+.ss-tbth:before {
+  content: "\e651";
+}
+.ss-tc14:before {
+  content: "\e65d";
+}
+.ss-tc15:before {
+  content: "\e900";
+}
+.ss-tc16:before {
+  content: "\e9e5";
+}
+.ss-tc17:before {
+  content: "\e934";
+}
+.ss-tc18:before {
+  content: "\e946";
+}
+.ss-tc19:before {
+  content: "\e95f";
+}
+.ss-tc20:before {
+  content: "\e966";
+}
+.ss-tc21:before {
+  content: "\e97e";
+}
+.ss-tclb:before {
+  content: "\e991";
+}
+.ss-tcm2:before {
+  content: "\e940";
+}
+.ss-tcma:before {
+  content: "\e916";
+}
+.ss-tcmm:before {
+  content: "\e9b5";
+}
+.ss-tcmr:before {
+  content: "\e969";
+}
+.ss-tcn2:before {
+  content: "\e904";
+}
+.ss-tcns:before {
+  content: "\e65c";
+}
+.ss-tcon:before {
+  content: "\e642";
+}
+.ss-tdag:before {
+  content: "\e652";
+}
+.ss-tdd1:before {
+  content: "\e669";
+}
+.ss-tdd2:before {
+  content: "\e66a";
+}
+.ss-tddc:before {
+  content: "\e66b";
+}
+.ss-tddd:before {
+  content: "\e66c";
+}
+.ss-tdde:before {
+  content: "\e66d";
+}
+.ss-tddf:before {
+  content: "\e66e";
+}
+.ss-tddg:before {
+  content: "\e66f";
+}
+.ss-tddh:before {
+  content: "\e670";
+}
+.ss-tddi:before {
+  content: "\e671";
+}
+.ss-tddj:before {
+  content: "\e672";
+}
+.ss-tddk:before {
+  content: "\e673";
+}
+.ss-tddl:before {
+  content: "\e674";
+}
+.ss-tddm:before {
+  content: "\e675";
+}
+.ss-tdds:before {
+  content: "\e921";
+}
+.ss-tddt:before {
+  content: "\e933";
+}
+.ss-tddu:before {
+  content: "\e93e";
+}
+.ss-tdft:before {
+  content: "\e9e0";
+}
+.ss-tdgm:before {
+  content: "\e64f";
+}
+.ss-tdka:before {
+  content: "\e64b";
+}
+.ss-tdmc:before {
+  content: "\e994";
+}
+.ss-tdmr:before {
+  content: "\e9a4";
+}
+.ss-tdmu:before {
+  content: "\e993";
+}
+.ss-tdom:before {
+  content: "\e93f";
+}
+.ss-tdrc:before {
+  content: "\e9e8";
+}
+.ss-tdsc:before {
+  content: "\e9dc";
+}
+.ss-tdsk:before {
+  content: "\e9d7";
+}
+.ss-tdtk:before {
+  content: "\e693";
+}
+.ss-tdvd:before {
+  content: "\e66b";
+}
+.ss-te01:before {
+  content: "\e92d";
+}
+.ss-tecc:before {
+  content: "\ea11";
+}
+.ss-tecl:before {
+  content: "\ea04";
+}
+.ss-teld:before {
+  content: "\e95e";
+}
+.ss-tema:before {
+  content: "\e903";
+}
+.ss-temn:before {
+  content: "\e90b";
+}
+.ss-teoc:before {
+  content: "\e9f6";
+}
+.ss-teoe:before {
+  content: "\e9f0";
+}
+.ss-teve:before {
+  content: "\e640";
+}
+.ss-tevg:before {
+  content: "\e669";
+}
+.ss-tfdc:before {
+  content: "\e9e4";
+}
+.ss-tfdn:before {
+  content: "\e9d8";
+}
+.ss-tfic:before {
+  content: "\e9f5";
+}
+.ss-tfin:before {
+  content: "\e9ed";
+}
+.ss-tfra:before {
+  content: "\ea22";
+}
+.ss-tfrc:before {
+  content: "\ea27";
+}
+.ss-tfrf:before {
+  content: "\e654";
+}
+.ss-tfth:before {
+  content: "\e650";
+}
+.ss-tgk1:before {
+  content: "\e94b";
+}
+.ss-tgk2:before {
+  content: "\e959";
+}
+.ss-tgn2:before {
+  content: "\e964";
+}
+.ss-tgn3:before {
+  content: "\e9a5";
+}
+.ss-tgrn:before {
+  content: "\e94b";
+}
+.ss-tgtc:before {
+  content: "\e64e";
+}
+.ss-tgvl:before {
+  content: "\e66c";
+}
+.ss-thob:before {
+  content: "\ea19";
+}
+.ss-thou:before {
+  content: "\e924";
+}
+.ss-thp1:before {
+  content: "\e650";
+}
+.ss-thp2:before {
+  content: "\e651";
+}
+.ss-thp3:before {
+  content: "\e652";
+}
+.ss-tiko:before {
+  content: "\e962";
+}
+.ss-tima:before {
+  content: "\e935";
+}
+.ss-tinr:before {
+  content: "\e9e2";
+}
+.ss-tisd:before {
+  content: "\e64a";
+}
+.ss-tjou:before {
+  content: "\e652";
+}
+.ss-tjvc:before {
+  content: "\e66a";
+}
+.ss-tkhc:before {
+  content: "\e97d";
+}
+.ss-tkhm:before {
+  content: "\e974";
+}
+.ss-tkld:before {
+  content: "\e90e";
+}
+.ss-tktk:before {
+  content: "\e653";
+}
+.ss-tlcc:before {
+  content: "\e9c7";
+}
+.ss-tlci:before {
+  content: "\e9c2";
+}
+.ss-tlrw:before {
+  content: "\e63d";
+}
+.ss-tltc:before {
+  content: "\e9b6";
+}
+.ss-tltr:before {
+  content: "\e9af";
+}
+.ss-tm10:before {
+  content: "\e60c";
+}
+.ss-tm11:before {
+  content: "\e60d";
+}
+.ss-tm12:before {
+  content: "\e60e";
+}
+.ss-tm13:before {
+  content: "\e60f";
+}
+.ss-tm14:before {
+  content: "\e610";
+}
+.ss-tm15:before {
+  content: "\e611";
+}
+.ss-tm19:before {
+  content: "\e941";
+}
+.ss-tm20:before {
+  content: "\e95d";
+}
+.ss-tm21:before {
+  content: "\e960";
+}
+.ss-tm3c:before {
+  content: "\e9d0";
+}
+.ss-tmbs:before {
+  content: "\e648";
+}
+.ss-tmd1:before {
+  content: "\e682";
+}
+.ss-tmdd:before {
+  content: "\ea2b";
+}
+.ss-tmed:before {
+  content: "\e94c";
+}
+.ss-tmh1:before {
+  content: "\e95b";
+}
+.ss-tmh2:before {
+  content: "\e97b";
+}
+.ss-tmh3:before {
+  content: "\e9cf";
+}
+.ss-tmic:before {
+  content: "\e985";
+}
+.ss-tmid:before {
+  content: "\e978";
+}
+.ss-tmkc:before {
+  content: "\e9ca";
+}
+.ss-tmkm:before {
+  content: "\e9c9";
+}
+.ss-tmm2:before {
+  content: "\e695";
+}
+.ss-tmm3:before {
+  content: "\e912";
+}
+.ss-tmma:before {
+  content: "\e663";
+}
+.ss-tmoc:before {
+  content: "\e9a9";
+}
+.ss-tmom:before {
+  content: "\e9a2";
+}
+.ss-tmor:before {
+  content: "\e63e";
+}
+.ss-tmsc:before {
+  content: "\ea1f";
+}
+.ss-tmsh:before {
+  content: "\ea1a";
+}
+.ss-tmul:before {
+  content: "\e9ba";
+}
+.ss-tnau:before {
+  content: "\ea29";
+}
+.ss-tncc:before {
+  content: "\e98e";
+}
+.ss-tnec:before {
+  content: "\e98d";
+}
+.ss-tneo:before {
+  content: "\e98c";
+}
+.ss-tnph:before {
+  content: "\e649";
+}
+.ss-togw:before {
+  content: "\e901";
+}
+.ss-tonc:before {
+  content: "\e9a8";
+}
+.ss-tone:before {
+  content: "\e9a1";
+}
+.ss-tori:before {
+  content: "\e697";
+}
+.ss-totc:before {
+  content: "\e9d2";
+}
+.ss-totj:before {
+  content: "\e9cc";
+}
+.ss-totp:before {
+  content: "\e9d5";
+}
+.ss-tpca:before {
+  content: "\e911";
+}
+.ss-tpip:before {
+  content: "\e9c3";
+}
+.ss-trex:before {
+  content: "\e9c4";
+}
+.ss-trix:before {
+  content: "\e92f";
+}
+.ss-trna:before {
+  content: "\e959";
+}
+.ss-troe:before {
+  content: "\e646";
+}
+.ss-trtr:before {
+  content: "\e64d";
+}
+.ss-trvr:before {
+  content: "\e9bb";
+}
+.ss-tsb:before {
+  content: "\e63a";
+}
+.ss-tscd:before {
+  content: "\e9ab";
+}
+.ss-tshm:before {
+  content: "\e63f";
+}
+.ss-tsnc:before {
+  content: "\e98b";
+}
+.ss-tsoc:before {
+  content: "\ea1c";
+}
+.ss-tsoi:before {
+  content: "\e902";
+}
+.ss-tsom:before {
+  content: "\e647";
+}
+.ss-tsos:before {
+  content: "\ea18";
+}
+.ss-tspm:before {
+  content: "\e9f1";
+}
+.ss-tstx:before {
+  content: "\e975";
+}
+.ss-ttdc:before {
+  content: "\e9f4";
+}
+.ss-ttdm:before {
+  content: "\e9e6";
+}
+.ss-tthb:before {
+  content: "\e961";
+}
+.ss-tths:before {
+  content: "\e650";
+}
+.ss-ttla:before {
+  content: "\e9fb";
+}
+.ss-ttle:before {
+  content: "\ea0b";
+}
+.ss-ttmc:before {
+  content: "\ea15";
+}
+.ss-ttmt:before {
+  content: "\ea06";
+}
+.ss-ttrc:before {
+  content: "\ea24";
+}
+.ss-ttrk:before {
+  content: "\ea23";
+}
+.ss-ttsr:before {
+  content: "\e976";
+}
+.ss-tugl:before {
+  content: "\e691";
+}
+.ss-tuma:before {
+  content: "\e958";
+}
+.ss-tund:before {
+  content: "\e96c";
+}
+.ss-tunf:before {
+  content: "\e98a";
+}
+.ss-tust:before {
+  content: "\e930";
+}
+.ss-tvoc:before {
+  content: "\e986";
+}
+.ss-tvow:before {
+  content: "\e977";
+}
+.ss-twar:before {
+  content: "\e95a";
+}
+.ss-twho:before {
+  content: "\e9b0";
+}
+.ss-twoc:before {
+  content: "\e9b9";
+}
+.ss-twoe:before {
+  content: "\e9ae";
+}
+.ss-twwk:before {
+  content: "\e645";
+}
+.ss-txln:before {
+  content: "\e92e";
+}
+.ss-tzen:before {
+  content: "\e644";
+}
+.ss-tznc:before {
+  content: "\e967";
+}
+.ss-tznr:before {
+  content: "\e963";
+}
+.ss-ugin:before {
+  content: "\e654";
+}
+.ss-ulst:before {
+  content: "\e971";
+}
+.ss-unk:before {
+  content: "\e971";
+}
+.ss-wc00:before {
+  content: "\e685";
+}
+.ss-wc01:before {
+  content: "\e685";
+}
+.ss-wc02:before {
+  content: "\e685";
+}
+.ss-wc03:before {
+  content: "\e685";
+}
+.ss-wc04:before {
+  content: "\e685";
+}
+.ss-wc97:before {
+  content: "\e685";
+}
+.ss-wc98:before {
+  content: "\e685";
+}
+.ss-wc99:before {
+  content: "\e685";
+}
+.ss-wdmu:before {
+  content: "\e687";
+}
+.ss-wfin:before {
+  content: "\e9ed";
+}
+.ss-wmc:before {
+  content: "\e687";
+}
+.ss-wmkm:before {
+  content: "\e687";
+}
+.ss-wmom:before {
+  content: "\e9a2";
+}
+.ss-wone:before {
+  content: "\e9a1";
+}
+.ss-wwoe:before {
+  content: "\e687";
+}
+.ss-xana:before {
+  content: "\e943";
+}
+.ss-yecl:before {
+  content: "\ea1b";
+}
+.ss-yfra:before {
+  content: "\ea1b";
+}
+.ss-ysos:before {
+  content: "\ea1b";
+}
+/**
+ * Scryfall icon names (the file name in icon_svg_uri) that aren't set codes */
+/**
+ * 
+ * Border layer using ::after as well
+ * 
+ * Symbols cannot have both .duo and .border applied as both 
+ * make use of the same pseudoelement in v3.
+ * 
+ * For duo icons that have an inner white layer as well as a 
+ * border layer, we need to use all 3 available pseudoelements.
+ */
+.ss-border {
+  /**
+     * specific border glyphs for these sets, handled via ::after
+     */
+}
+.ss-border::before {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.1em #000;
+}
+.ss-border.ss-common::before {
+  -webkit-text-stroke: 0.1em #fff;
+}
+.ss-border.ss-40k::before,
+.ss-border.ss-arc::before,
+.ss-border.ss-c13::before,
+.ss-border.ss-c14::before,
+.ss-border.ss-c15::before,
+.ss-border.ss-c16::before,
+.ss-border.ss-cm1::before,
+.ss-border.ss-cmd::before,
+.ss-border.ss-cns::before,
+.ss-border.ss-dft::before,
+.ss-border.ss-dmc::before,
+.ss-border.ss-drc::before,
+.ss-border.ss-dsc::before,
+.ss-border.ss-ecc::before,
+.ss-border.ss-ecl::before,
+.ss-border.ss-eos::before,
+.ss-border.ss-fin::before,
+.ss-border.ss-hop::before,
+.ss-border.ss-inr::before,
+.ss-border.ss-om1::before,
+.ss-border.ss-omb::before,
+.ss-border.ss-pc2::before,
+.ss-border.ss-pza::before,
+.ss-border.ss-sis::before,
+.ss-border.ss-tce::before,
+.ss-border.ss-tdm::before,
+.ss-border.ss-tla::before,
+.ss-border.ss-tle::before,
+.ss-border.ss-tmc::before,
+.ss-border.ss-tmt::before,
+.ss-border.ss-van::before {
+  -webkit-text-stroke: 0 !important;
+}
+.ss-border.ss-40k:not(.ss-duo)::after,
+.ss-border.ss-arc:not(.ss-duo)::after,
+.ss-border.ss-c13:not(.ss-duo)::after,
+.ss-border.ss-c14:not(.ss-duo)::after,
+.ss-border.ss-c15:not(.ss-duo)::after,
+.ss-border.ss-c16:not(.ss-duo)::after,
+.ss-border.ss-cm1:not(.ss-duo)::after,
+.ss-border.ss-cmd:not(.ss-duo)::after,
+.ss-border.ss-cns:not(.ss-duo)::after,
+.ss-border.ss-dft:not(.ss-duo)::after,
+.ss-border.ss-dmc:not(.ss-duo)::after,
+.ss-border.ss-drc:not(.ss-duo)::after,
+.ss-border.ss-dsc:not(.ss-duo)::after,
+.ss-border.ss-ecc:not(.ss-duo)::after,
+.ss-border.ss-ecl:not(.ss-duo)::after,
+.ss-border.ss-eos:not(.ss-duo)::after,
+.ss-border.ss-fin:not(.ss-duo)::after,
+.ss-border.ss-hop:not(.ss-duo)::after,
+.ss-border.ss-inr:not(.ss-duo)::after,
+.ss-border.ss-om1:not(.ss-duo)::after,
+.ss-border.ss-omb:not(.ss-duo)::after,
+.ss-border.ss-pc2:not(.ss-duo)::after,
+.ss-border.ss-pza:not(.ss-duo)::after,
+.ss-border.ss-sis:not(.ss-duo)::after,
+.ss-border.ss-tce:not(.ss-duo)::after,
+.ss-border.ss-tdm:not(.ss-duo)::after,
+.ss-border.ss-tla:not(.ss-duo)::after,
+.ss-border.ss-tle:not(.ss-duo)::after,
+.ss-border.ss-tmc:not(.ss-duo)::after,
+.ss-border.ss-tmt:not(.ss-duo)::after,
+.ss-border.ss-van:not(.ss-duo)::after {
+  color: #fff;
+  display: block;
+  font-size: 1em;
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+.ss-border.ss-40k:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-arc:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-c13:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-c14:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-c15:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-c16:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-cm1:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-cmd:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-cns:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-dft:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-dmc:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-drc:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-dsc:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-ecc:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-ecl:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-eos:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-fin:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-hop:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-inr:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-om1:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-omb:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-pc2:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-pza:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-sis:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-tce:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-tdm:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-tla:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-tle:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-tmc:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-tmt:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-van:not(.ss-duo).ss-uncommon::after,
+.ss-border.ss-40k:not(.ss-duo).ss-rare::after,
+.ss-border.ss-arc:not(.ss-duo).ss-rare::after,
+.ss-border.ss-c13:not(.ss-duo).ss-rare::after,
+.ss-border.ss-c14:not(.ss-duo).ss-rare::after,
+.ss-border.ss-c15:not(.ss-duo).ss-rare::after,
+.ss-border.ss-c16:not(.ss-duo).ss-rare::after,
+.ss-border.ss-cm1:not(.ss-duo).ss-rare::after,
+.ss-border.ss-cmd:not(.ss-duo).ss-rare::after,
+.ss-border.ss-cns:not(.ss-duo).ss-rare::after,
+.ss-border.ss-dft:not(.ss-duo).ss-rare::after,
+.ss-border.ss-dmc:not(.ss-duo).ss-rare::after,
+.ss-border.ss-drc:not(.ss-duo).ss-rare::after,
+.ss-border.ss-dsc:not(.ss-duo).ss-rare::after,
+.ss-border.ss-ecc:not(.ss-duo).ss-rare::after,
+.ss-border.ss-ecl:not(.ss-duo).ss-rare::after,
+.ss-border.ss-eos:not(.ss-duo).ss-rare::after,
+.ss-border.ss-fin:not(.ss-duo).ss-rare::after,
+.ss-border.ss-hop:not(.ss-duo).ss-rare::after,
+.ss-border.ss-inr:not(.ss-duo).ss-rare::after,
+.ss-border.ss-om1:not(.ss-duo).ss-rare::after,
+.ss-border.ss-omb:not(.ss-duo).ss-rare::after,
+.ss-border.ss-pc2:not(.ss-duo).ss-rare::after,
+.ss-border.ss-pza:not(.ss-duo).ss-rare::after,
+.ss-border.ss-sis:not(.ss-duo).ss-rare::after,
+.ss-border.ss-tce:not(.ss-duo).ss-rare::after,
+.ss-border.ss-tdm:not(.ss-duo).ss-rare::after,
+.ss-border.ss-tla:not(.ss-duo).ss-rare::after,
+.ss-border.ss-tle:not(.ss-duo).ss-rare::after,
+.ss-border.ss-tmc:not(.ss-duo).ss-rare::after,
+.ss-border.ss-tmt:not(.ss-duo).ss-rare::after,
+.ss-border.ss-van:not(.ss-duo).ss-rare::after,
+.ss-border.ss-40k:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-arc:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-c13:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-c14:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-c15:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-c16:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-cm1:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-cmd:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-cns:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-dft:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-dmc:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-drc:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-dsc:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-ecc:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-ecl:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-eos:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-fin:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-hop:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-inr:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-om1:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-omb:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-pc2:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-pza:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-sis:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-tce:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-tdm:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-tla:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-tle:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-tmc:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-tmt:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-van:not(.ss-duo).ss-mythic::after,
+.ss-border.ss-40k:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-arc:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-c13:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-c14:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-c15:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-c16:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-cm1:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-cmd:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-cns:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-dft:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-dmc:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-drc:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-dsc:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-ecc:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-ecl:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-eos:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-fin:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-hop:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-inr:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-om1:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-omb:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-pc2:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-pza:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-sis:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-tce:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-tdm:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-tla:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-tle:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-tmc:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-tmt:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-van:not(.ss-duo).ss-timeshifted::after,
+.ss-border.ss-40k:not(.ss-duo).ss-foil::after,
+.ss-border.ss-arc:not(.ss-duo).ss-foil::after,
+.ss-border.ss-c13:not(.ss-duo).ss-foil::after,
+.ss-border.ss-c14:not(.ss-duo).ss-foil::after,
+.ss-border.ss-c15:not(.ss-duo).ss-foil::after,
+.ss-border.ss-c16:not(.ss-duo).ss-foil::after,
+.ss-border.ss-cm1:not(.ss-duo).ss-foil::after,
+.ss-border.ss-cmd:not(.ss-duo).ss-foil::after,
+.ss-border.ss-cns:not(.ss-duo).ss-foil::after,
+.ss-border.ss-dft:not(.ss-duo).ss-foil::after,
+.ss-border.ss-dmc:not(.ss-duo).ss-foil::after,
+.ss-border.ss-drc:not(.ss-duo).ss-foil::after,
+.ss-border.ss-dsc:not(.ss-duo).ss-foil::after,
+.ss-border.ss-ecc:not(.ss-duo).ss-foil::after,
+.ss-border.ss-ecl:not(.ss-duo).ss-foil::after,
+.ss-border.ss-eos:not(.ss-duo).ss-foil::after,
+.ss-border.ss-fin:not(.ss-duo).ss-foil::after,
+.ss-border.ss-hop:not(.ss-duo).ss-foil::after,
+.ss-border.ss-inr:not(.ss-duo).ss-foil::after,
+.ss-border.ss-om1:not(.ss-duo).ss-foil::after,
+.ss-border.ss-omb:not(.ss-duo).ss-foil::after,
+.ss-border.ss-pc2:not(.ss-duo).ss-foil::after,
+.ss-border.ss-pza:not(.ss-duo).ss-foil::after,
+.ss-border.ss-sis:not(.ss-duo).ss-foil::after,
+.ss-border.ss-tce:not(.ss-duo).ss-foil::after,
+.ss-border.ss-tdm:not(.ss-duo).ss-foil::after,
+.ss-border.ss-tla:not(.ss-duo).ss-foil::after,
+.ss-border.ss-tle:not(.ss-duo).ss-foil::after,
+.ss-border.ss-tmc:not(.ss-duo).ss-foil::after,
+.ss-border.ss-tmt:not(.ss-duo).ss-foil::after,
+.ss-border.ss-van:not(.ss-duo).ss-foil::after {
+  color: #000;
+}
+.ss-border.ss-40k {
+  display: list-item;
+  list-style-position: inside;
+}
+.ss-border.ss-40k::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.ss-border.ss-40k::marker {
+  content: "\e99a";
+  color: #000;
+}
+.ss-border.ss-arc:after {
+  content: "\e657";
+}
+.ss-border.ss-c13:after {
+  content: "\e65b";
+}
+.ss-border.ss-c14:after {
+  content: "\e65d";
+}
+.ss-border.ss-c15:after {
+  content: "\e900";
+}
+.ss-border.ss-c16::before {
+  content: "\e910";
+}
+.ss-border.ss-c16::after {
+  content: "\e9e5";
+}
+.ss-border.ss-cm1:after {
+  content: "\e65a";
+}
+.ss-border.ss-cmd:after {
+  content: "\e658";
+}
+.ss-border.ss-cns:after {
+  content: "\e65c";
+}
+.ss-border.ss-dft::before {
+  content: "\e9e1";
+}
+.ss-border.ss-dft::after {
+  content: "\e9e0";
+}
+.ss-border.ss-dmc {
+  display: list-item;
+  list-style-position: inside;
+}
+.ss-border.ss-dmc::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.ss-border.ss-dmc::marker {
+  content: "\e996";
+  color: #000;
+}
+.ss-border.ss-drc {
+  display: list-item;
+  list-style-position: inside;
+}
+.ss-border.ss-drc::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.ss-border.ss-drc::marker {
+  content: "\e9ea";
+  color: #000;
+}
+.ss-border.ss-dsc {
+  display: list-item;
+  list-style-position: inside;
+}
+.ss-border.ss-dsc.ss-fw {
+  text-align: revert !important;
+}
+.ss-border.ss-dsc::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.ss-border.ss-dsc::marker {
+  content: "\e9dd";
+  color: #000;
+}
+.ss-border.ss-ecc {
+  display: list-item;
+  list-style-position: inside;
+}
+.ss-border.ss-ecc.ss-fw {
+  text-align: revert !important;
+}
+.ss-border.ss-ecc::before {
+  content: "\ea12";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.ss-border.ss-ecc::marker {
+  content: "\ea13";
+  color: #000;
+}
+.ss-border.ss-ecl:after {
+  content: "\ea05";
+}
+.ss-border.ss-eos::before {
+  content: "\e9ff";
+}
+.ss-border.ss-eos::after {
+  content: "\ea00";
+}
+.ss-border.ss-fin::before {
+  content: "\e9ee";
+}
+.ss-border.ss-fin::after {
+  content: "\e9ef";
+}
+.ss-border.ss-hop:after {
+  content: "\e656";
+}
+.ss-border.ss-inr:after {
+  content: "\e9e3";
+}
+.ss-border.ss-om1::before {
+  content: "\ea0d";
+}
+.ss-border.ss-om1::after {
+  content: "\ea0e";
+}
+.ss-border.ss-omb::before {
+  content: "\ea0f";
+}
+.ss-border.ss-omb::after {
+  content: "\ea10";
+}
+.ss-border.ss-pc2:after {
+  content: "\e659";
+}
+.ss-border.ss-pza:after {
+  content: "\ea09";
+}
+.ss-border.ss-sis::before {
+  content: "\e9b3";
+}
+.ss-border.ss-sis::after {
+  content: "\e9b2";
+}
+.ss-border.ss-tdm:after {
+  content: "\e9ec";
+}
+.ss-border.ss-tla {
+  display: list-item;
+  list-style-position: inside;
+}
+.ss-border.ss-tla::before {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50%;
+}
+.ss-border.ss-tla.ss-fw {
+  text-align: revert !important;
+}
+.ss-border.ss-tla.ss-fw::before {
+  left: 0;
+  translate: 0;
+}
+.ss-border.ss-tla::marker {
+  content: "\e9fd";
+  color: #000;
+}
+.ss-border.ss-tle {
+  display: list-item;
+  list-style-position: inside;
+}
+.ss-border.ss-tle.ss-fw {
+  text-align: revert !important;
+}
+.ss-border.ss-tle::before {
+  content: "\ea0a";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.ss-border.ss-tle::marker {
+  content: "\ea0b";
+  color: #000;
+}
+.ss-border.ss-tmc:after {
+  content: "\ea16";
+}
+.ss-border.ss-tmt {
+  display: list-item;
+  list-style-position: inside;
+}
+.ss-border.ss-tmt.ss-fw {
+  text-align: revert !important;
+}
+.ss-border.ss-tmt::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.ss-border.ss-tmt::marker {
+  content: "\ea07";
+  color: #000;
+}
+.ss-border.ss-van:after {
+  content: "\e655";
+}
