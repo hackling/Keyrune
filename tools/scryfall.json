@@ -1,0 +1,54 @@
+{
+  "equivalents": {
+    "mtgo": "pmodo",
+    "planeswalker": "mb1",
+    "default": "pmtg2",
+    "dci": "parl",
+    "td0": "xmods",
+    "psdg": "psega",
+    "cei": "xice",
+    "ced": "xcle"
+  },
+  "glyphs": {
+    "mdd": {
+      "cp": "ef00",
+      "name": "Marvel: Darkhold Destiny"
+    },
+    "mdc": {
+      "cp": "ef01",
+      "name": "Darkhold Destiny Commander"
+    },
+    "nau": {
+      "cp": "ef02",
+      "name": "Nauctis: The Sunken Realm"
+    },
+    "nac": {
+      "cp": "ef03",
+      "name": "Nauctis: The Sunken Realm Commander"
+    },
+    "sds": {
+      "cp": "ef04",
+      "name": "Stardates"
+    },
+    "trc": {
+      "cp": "ef05",
+      "name": "Star Trek Commander"
+    },
+    "trk": {
+      "cp": "ef06",
+      "name": "Star Trek"
+    },
+    "mbc": {
+      "cp": "ef07",
+      "name": "Mystery Booster Commander Edition"
+    },
+    "frc": {
+      "cp": "ef08",
+      "name": "Reality Fracture Commander"
+    },
+    "slz": {
+      "cp": "ef09",
+      "name": "The Zeta Set"
+    }
+  }
+}
