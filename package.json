@@ -20,11 +20,14 @@
   },
   "keywords": [],
   "homepage": "https://keyrune.andrewgioia.com",
-  "dependencies": {
-  },
   "devDependencies": {
     "clean-css": "^5.3.3",
     "lessc": "^1.0.2",
+    "svg2ttf": "^6.1.0",
+    "svgpath": "^2.7.1",
+    "ttf2eot": "^3.1.0",
+    "ttf2woff": "^3.0.0",
+    "wawoff2": "^2.0.1",
     "zepto": "^1.2.0"
   },
   "license": "(OFL-1.1 AND GPL-3.0-only)",
@@ -34,6 +37,7 @@
     "lessmin": "lessc --clean-css less/keyrune.less css/keyrune.min.css",
     "build": "rsync -avzh ./fonts/* ./docs/fonts/ && rsync -avzh css/keyrune.min.css docs/assets/keyrune.min.css",
     "rename": "for f in fonts/*; do lower=$(echo \"$f\" | tr '[:upper:]' '[:lower:]'); if [ \"$f\" != \"$lower\" ]; then mv -v \"$f\" \"$lower\"; fi; done",
+    "scryfall": "node tools/scryfall-sync.js && node tools/build-font.js && node tools/build-showcase.js",
     "publish": "npm run less && npm run lessmin && npm run rename && npm run build"
   },
   "ignore": [
