@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyrune set codes</title>
+<link rel="stylesheet" href="assets/keyrune.min.css">
+<style>
+  :root {
+    --paper: #f6f4ef;
+    --card: #fffdf8;
+    --ink: #1d1b18;
+    --muted: #6f6a61;
+    --line: #e2ddd2;
+    --accent: #0f6e66;
+    --alias: #8a6d3b;
+    --mark: #ffe28a;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.4 var(--sans); }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(246, 244, 239, .94); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 28px 12px;
+  }
+  .top { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+  h1 .ss { font-size: 20px; margin-right: 6px; vertical-align: -2px; }
+  .stats { color: var(--muted); font-size: 12px; }
+  .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .search { position: relative; flex: 1 1 340px; max-width: 560px; }
+  .search input {
+    width: 100%; font: 16px var(--sans); padding: 9px 40px 9px 12px;
+    border: 1px solid #cfc8ba; border-radius: 8px; background: #fff; color: var(--ink);
+  }
+  .search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .search kbd {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    font: 11px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px;
+  }
+  .seg { display: inline-flex; border: 1px solid #cfc8ba; border-radius: 8px; overflow: hidden; background: #fff; }
+  .seg button {
+    font: 12px var(--sans); border: 0; background: none; padding: 7px 10px; cursor: pointer; color: var(--muted);
+    border-right: 1px solid var(--line);
+  }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  select { font: 12px var(--sans); padding: 7px 8px; border: 1px solid #cfc8ba; border-radius: 8px; background: #fff; color: var(--ink); }
+  .rar { display: inline-flex; gap: 4px; align-items: center; }
+  .rar button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .rar button[aria-pressed="true"] { border-color: var(--ink); }
+  .rar [data-r=""] { background: #1d1b18; }
+  .rar [data-r="uncommon"] { background: linear-gradient(135deg, #5a6d7c, #b8cad8); }
+  .rar [data-r="rare"] { background: linear-gradient(135deg, #8c6a26, #ead18a); }
+  .rar [data-r="mythic"] { background: linear-gradient(135deg, #b0271c, #f5a03a); }
+
+  main { padding: 8px 28px 80px; }
+  .year { display: grid; grid-template-columns: 92px 1fr; border-top: 1px solid var(--line); }
+  .year:first-child { border-top: 0; }
+  .ylabel { position: relative; padding-top: 18px; }
+  .ylabel > div { position: sticky; top: 118px; }
+  .ylabel b { display: block; font: 600 26px/1 var(--sans); letter-spacing: -.02em; }
+  .ylabel span { color: var(--muted); font-size: 12px; }
+  .months { border-left: 2px solid var(--line); padding: 10px 0 14px 18px; }
+  .month { position: relative; margin: 8px 0 14px; }
+  .month::before {
+    content: ""; position: absolute; left: -24px; top: 5px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--paper); border: 2px solid #b8b0a1;
+  }
+  .mlabel { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+
+  .card {
+    display: grid; grid-template-columns: 46px 1fr; gap: 2px 10px; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px;
+    cursor: pointer; position: relative; text-align: left; font: inherit; color: inherit;
+  }
+  .card:hover { border-color: #b8b0a1; box-shadow: 0 2px 8px rgba(40, 30, 10, .06); }
+  .card:focus-visible { outline: 2px solid var(--accent); }
+  .card .ss { font-size: 34px; grid-row: span 3; justify-self: center; line-height: 1; }
+  .code { font: 600 13px var(--mono); display: flex; align-items: center; gap: 6px; }
+  .name { font-size: 12.5px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .meta { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { font: 600 9.5px var(--sans); text-transform: uppercase; letter-spacing: .06em; padding: 1px 5px; border-radius: 4px; }
+  .tag.n { background: var(--accent); color: #fff; }
+  .tag.a { background: #f1e8d6; color: var(--alias); }
+  .tag.o { background: #e9e5dc; color: var(--muted); }
+  mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; margin: 0 -1px; }
+
+  .flat .grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .empty { padding: 60px 0; text-align: center; color: var(--muted); }
+  .legend { display: flex; gap: 12px; color: var(--muted); font-size: 11.5px; margin-left: auto; align-items: center; }
+  .legend .tag { margin-right: 4px; }
+  #toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0;
+    background: var(--ink); color: #fff; padding: 9px 14px; border-radius: 8px; font: 12px var(--mono);
+    transition: .18s; pointer-events: none;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%); }
+  @media (max-width: 640px) {
+    header, main { padding-left: 14px; padding-right: 14px; }
+    .year { grid-template-columns: 1fr; }
+    .ylabel > div { position: static; }
+    .months { border-left: 0; padding-left: 0; }
+    .month::before { display: none; }
+    .legend { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1><i class="ss ss-pmtg1"></i>Keyrune set codes</h1>
+    <span class="stats" id="stats"></span>
+    <span class="legend">
+      <span><span class="tag n">new</span>glyph from Scryfall</span>
+      <span><span class="tag a">alias</span>reuses a symbol</span>
+      <span><span class="tag o">keyrune</span>not on Scryfall</span>
+    </span>
+  </div>
+  <div class="controls">
+    <div class="search">
+      <input id="q" type="search" placeholder="Search code, name, type…  e.g. dsk, foundations jumpstart, trek tok" autocomplete="off" spellcheck="false" autofocus>
+      <kbd>/</kbd>
+    </div>
+    <div class="seg" id="src" role="group" aria-label="Source">
+      <button data-v="" aria-pressed="true">All</button>
+      <button data-v="k">Keyrune</button>
+      <button data-v="n">New</button>
+      <button data-v="a">Alias</button>
+      <button data-v="o">Keyrune only</button>
+    </div>
+    <select id="type" aria-label="Set type"><option value="">All set types</option></select>
+    <select id="sort" aria-label="Order">
+      <option value="desc">Newest first</option>
+      <option value="asc">Oldest first</option>
+      <option value="best">Best match</option>
+    </select>
+    <div class="rar" id="rar" role="group" aria-label="Rarity colour">
+      <button data-r="" aria-pressed="true" title="Plain"></button>
+      <button data-r="uncommon" aria-pressed="false" title="Uncommon"></button>
+      <button data-r="rare" aria-pressed="false" title="Rare"></button>
+      <button data-r="mythic" aria-pressed="false" title="Mythic"></button>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<div id="toast"></div>
+
+<script>
+const DATA = /*__DATA__*/[];
+const GENERATED = '__GENERATED__';
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const SRC = { k: '', n: 'new', a: 'alias', o: 'keyrune' };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const today = new Date().toISOString().slice(0, 10);
+
+const state = { q: '', src: '', type: '', sort: 'desc', rar: '' };
+
+// ---- fuzzy matching -------------------------------------------------------
+// Each space-separated term must match the code, the name, the type or the parent
+// code, either as a substring or as an in-order subsequence. Hits on the code
+// score highest, then whole words in the name, then scattered letters.
+function subseq(term, text) {
+  const idx = [];
+  let from = 0;
+  for (const ch of term) {
+    const i = text.indexOf(ch, from);
+    if (i < 0) return null;
+    idx.push(i);
+    from = i + 1;
+  }
+  return idx;
+}
+function matchField(term, text, weight) {
+  const lower = text.toLowerCase();
+  const at = lower.indexOf(term);
+  if (at >= 0) {
+    const wordStart = at === 0 || /[\s:\-'(]/.test(lower[at - 1]);
+    const exact = lower === term;
+    const idx = Array.from({ length: term.length }, (_, k) => at + k);
+    return { score: weight * (exact ? 10 : wordStart ? 4 : 2) - at * 0.01, idx };
+  }
+  const idx = subseq(term, lower);
+  if (!idx) return null;
+  const span = idx[idx.length - 1] - idx[0] + 1;
+  // scattered letters only count when they're close together (codes are short, so always allow those)
+  if (weight < 6 && span > term.length * 2 + 1) return null;
+  return { score: weight * (term.length / span) * 0.9, idx };
+}
+function match(row, terms) {
+  let score = 0;
+  const hl = { c: new Set(), n: new Set() };
+  for (const t of terms) {
+    const cands = [
+      ['c', matchField(t, row.c, 6)],
+      ['n', matchField(t, row.n, 3)],
+      ['t', matchField(t, row.t, 1)],
+      ['p', row.p ? matchField(t, row.p, 2) : null],
+      ['v', row.v ? matchField(t, row.v, 1) : null],
+    ].filter((x) => x[1]);
+    if (!cands.length) return null;
+    cands.sort((a, b) => b[1].score - a[1].score);
+    const [field, m] = cands[0];
+    score += m.score;
+    if (field === 'c' || field === 'n') m.idx.forEach((i) => hl[field].add(i));
+  }
+  return { score, hl };
+}
+function highlight(text, set) {
+  if (!set || !set.size) return esc(text);
+  let out = '';
+  for (let i = 0; i < text.length; i++) out += set.has(i) ? `<mark>${esc(text[i])}</mark>` : esc(text[i]);
+  return out.replace(/<\/mark><mark>/g, '');
+}
+
+// ---- cards ----------------------------------------------------------------
+function fmtDate(d) {
+  if (!d) return 'undated';
+  const [y, m, day] = d.split('-');
+  return `${+day} ${MONTHS[+m - 1].slice(0, 3)} ${y}`;
+}
+for (const r of DATA) {
+  const el = document.createElement('button');
+  el.className = 'card';
+  el.type = 'button';
+  const extra = [];
+  if (r.v) extra.push(`symbol of ${r.v}`);
+  if (r.p && r.p !== r.v) extra.push(`parent ${r.p}`);
+  if (r.k) extra.push(`${r.k} cards`);
+  if (r.g) extra.push('digital');
+  el.title = [r.n, fmtDate(r.d) + (r.d > today ? ' (upcoming)' : ''), r.t, ...extra].join('\n') + '\n\nClick to copy <i class="ss ss-' + r.c + '"></i>';
+  el.innerHTML = `<i class="ss ss-${r.c}"></i>
+    <span class="code"><span class="c"></span>${SRC[r.s] ? `<span class="tag ${r.s}">${SRC[r.s]}</span>` : ''}</span>
+    <span class="name"></span>
+    <span class="meta">${r.d ? fmtDate(r.d) + ' · ' : ''}${esc(r.t)}${r.v ? ' · ' + esc(r.v) : ''}</span>`;
+  el.addEventListener('click', () => copy(`<i class="ss ss-${r.c}"></i>`));
+  r.el = el;
+  r.icon = el.querySelector('.ss');
+  r.cEl = el.querySelector('.c');
+  r.nEl = el.querySelector('.name');
+  r.cEl.textContent = r.c;
+  r.nEl.textContent = r.n;
+}
+
+const types = [...new Set(DATA.map((r) => r.t))].sort();
+for (const t of types) $('#type').insertAdjacentHTML('beforeend', `<option value="${esc(t)}">${esc(t[0].toUpperCase() + t.slice(1))}</option>`);
+
+// ---- render ---------------------------------------------------------------
+let lastHl = new Set();
+function render() {
+  const terms = state.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const hits = [];
+  for (const r of DATA) {
+    if (state.src && r.s !== state.src) continue;
+    if (state.type && r.t !== state.type) continue;
+    if (terms.length) {
+      const m = match(r, terms);
+      if (!m) continue;
+      hits.push({ r, score: m.score, hl: m.hl });
+    } else hits.push({ r, score: 0, hl: null });
+  }
+
+  // reset highlights from the previous search, then apply new ones
+  for (const r of lastHl) { r.cEl.textContent = r.c; r.nEl.textContent = r.n; }
+  lastHl = new Set();
+  for (const h of hits) if (h.hl) {
+    h.r.cEl.innerHTML = highlight(h.r.c, h.hl.c);
+    h.r.nEl.innerHTML = highlight(h.r.n, h.hl.n);
+    lastHl.add(h.r);
+  }
+  for (const r of DATA) r.icon.className = 'ss ss-' + r.c + (state.rar ? ` ss-${state.rar} ss-grad` : '');
+
+  const main = $('#main');
+  const frag = document.createDocumentFragment();
+  main.classList.toggle('flat', state.sort === 'best');
+
+  if (!hits.length) {
+    main.innerHTML = `<div class="empty">No set codes match “${esc(state.q)}”.</div>`;
+  } else if (state.sort === 'best') {
+    hits.sort((a, b) => b.score - a.score || (b.r.d || '').localeCompare(a.r.d || ''));
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    grid.style.paddingTop = '16px';
+    hits.forEach((h) => grid.appendChild(h.r.el));
+    frag.appendChild(grid);
+  } else {
+    const dir = state.sort === 'asc' ? 1 : -1;
+    hits.sort((a, b) => {
+      const ad = a.r.d || (dir > 0 ? '9999' : '0000');
+      const bd = b.r.d || (dir > 0 ? '9999' : '0000');
+      return dir * ad.localeCompare(bd) || a.r.c.localeCompare(b.r.c);
+    });
+    let yearEl, monthsEl, gridEl, curY, curM, yCount = 0, ySpan;
+    for (const h of hits) {
+      const y = h.r.d ? h.r.d.slice(0, 4) : '—';
+      const m = h.r.d ? h.r.d.slice(5, 7) : '';
+      if (y !== curY) {
+        if (ySpan) ySpan.textContent = `${yCount} code${yCount === 1 ? '' : 's'}`;
+        curY = y; curM = null; yCount = 0;
+        yearEl = document.createElement('section');
+        yearEl.className = 'year';
+        yearEl.innerHTML = `<div class="ylabel"><div><b>${y === '—' ? 'Undated' : y}</b><span></span></div></div><div class="months"></div>`;
+        ySpan = yearEl.querySelector('.ylabel span');
+        monthsEl = yearEl.querySelector('.months');
+        frag.appendChild(yearEl);
+      }
+      if (m !== curM) {
+        curM = m;
+        const mo = document.createElement('div');
+        mo.className = 'month';
+        const upcoming = h.r.d > today ? ' · upcoming' : '';
+        mo.innerHTML = `<div class="mlabel">${m ? MONTHS[+m - 1] + upcoming : 'Keyrune classes with no Scryfall set'}</div><div class="grid"></div>`;
+        gridEl = mo.querySelector('.grid');
+        monthsEl.appendChild(mo);
+      }
+      gridEl.appendChild(h.r.el);
+      yCount++;
+    }
+    if (ySpan) ySpan.textContent = `${yCount} code${yCount === 1 ? '' : 's'}`;
+  }
+  if (hits.length) { main.textContent = ''; main.appendChild(frag); }
+
+  const counts = { k: 0, n: 0, a: 0, o: 0 };
+  DATA.forEach((r) => counts[r.s]++);
+  $('#stats').textContent =
+    `${hits.length === DATA.length ? '' : hits.length + ' of '}${DATA.length} codes · ` +
+    `${counts.k} Keyrune · ${counts.n} new · ${counts.a} aliases · ${counts.o} Keyrune-only · Scryfall data ${GENERATED}`;
+}
+
+// ---- controls -------------------------------------------------------------
+let pending = 0;
+const schedule = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(render); };
+let sortBeforeSearch = null;
+$('#q').addEventListener('input', (e) => {
+  const had = !!state.q.trim();
+  state.q = e.target.value;
+  const has = !!state.q.trim();
+  // jump to best-match ordering while searching, and back afterwards
+  if (has && !had && state.sort !== 'best') { sortBeforeSearch = state.sort; state.sort = 'best'; $('#sort').value = 'best'; }
+  if (!has && had && sortBeforeSearch) { state.sort = sortBeforeSearch; $('#sort').value = state.sort; sortBeforeSearch = null; }
+  schedule();
+  syncHash();
+});
+$('#type').addEventListener('change', (e) => { state.type = e.target.value; schedule(); });
+$('#sort').addEventListener('change', (e) => { state.sort = e.target.value; sortBeforeSearch = null; schedule(); });
+for (const [id, key, attr] of [['#src', 'src', 'v'], ['#rar', 'rar', 'r']])
+  $(id).addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    $(id).querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    state[key] = b.dataset[attr];
+    schedule();
+  });
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && document.activeElement !== $('#q')) { e.preventDefault(); $('#q').focus(); $('#q').select(); }
+  if (e.key === 'Escape' && document.activeElement === $('#q')) { $('#q').value = ''; $('#q').dispatchEvent(new Event('input')); }
+});
+function syncHash() { history.replaceState(null, '', state.q ? '#' + encodeURIComponent(state.q) : location.pathname); }
+
+let toastTimer;
+function copy(text) {
+  const done = () => {
+    const t = $('#toast');
+    t.textContent = 'Copied ' + text;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1400);
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
+  function fallback() {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    done();
+  }
+}
+
+if (location.hash.length > 1) {
+  $('#q').value = decodeURIComponent(location.hash.slice(1));
+  $('#q').dispatchEvent(new Event('input'));
+} else render();
+</script>
+</body>
+</html>
