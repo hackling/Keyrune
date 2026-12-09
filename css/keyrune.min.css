@@ -1315,10 +1315,10 @@
 .ss-pgru:before {
   content: "\e683";
 }
-.ss-default:before,
 .ss-pmtg1:before {
   content: "\e684";
 }
+.ss-default:before,
 .ss-pmtg2:before {
   content: "\e685";
 }

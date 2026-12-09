@@ -18,7 +18,7 @@ All notable changes to this project will be documented in this file.
 * Reality Fracture Commander (FRC) and Mystery Booster Commander Edition (MBC) set symbols
 * The Zeta Set (SLZ) set symbol
 * Nauctis: The Sunken Realm (NAU), Nauctis Commander (NAC), Marvel: Darkhold Destiny (MDD) and Darkhold Destiny Commander (MDC) set symbols
-* Aliases for the set and icon codes Scryfall and MTGJSON use: `punk` and `planeswalker` (MB1 glyph), `default` (PMTG1), `star` (PMEI), `archie` (J20), `mtga` (PARL3), `mtgo` (PMODO), `td0` (XMODS), `psdg` (PSEGA), `ced` (XCLE), `cei` (XICE)
+* Aliases for the set and icon codes Scryfall and MTGJSON use: `punk` and `planeswalker` (MB1 glyph), `default` (PMTG2), `star` (PMEI), `archie` (J20), `mtga` (PARL3), `mtgo` (PMODO), `td0` (XMODS), `psdg` (PSEGA), `ced` (XCLE), `cei` (XICE)
 
 ### Fixed
 
